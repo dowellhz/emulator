@@ -79,6 +79,7 @@ v1 清单保持可读，但不得带 `hardware`。v2 清单必须带 `hardware`�
 | `pcEngine` | `pc-engine`、`turbografx-16` | `.pce` | `pce-` |
 | `pcEngineCD` | `pc-engine-cd` | `.fcpcecd` | `pce-cd-` |
 | `saturn` | `sega-saturn` | `.fcsat` | `saturn-` |
+| `psp` | `psp` | `.iso/.cso` | `psp-` |
 | `nintendo64` | `nintendo-64` | `.z64` | `n64-` |
 | `pgm` | `arcade-igs-pgm1` | `.zip/.7z` | `pgm-` |
 | `snes` | `super-nintendo`、`super-famicom` | `.smc/.sfc` | `snes-` |
@@ -88,7 +89,7 @@ v1 清单保持可读，但不得带 `hardware`。v2 清单必须带 `hardware`�
 
 输入设备按系统限制为 `nes-standard`、`arcade-digital`、`mega-drive-3-button`、
 `mega-drive-6-button`、`snes-standard`、`snes-super-scope`、`sms-control-pad`、
-`game-gear-built-in`、`game-boy-built-in`、`gba-built-in`、`ps1-digital-pad`、`ps1-dualshock-analog`、`pce-pad` 或 `saturn-pad`（Mega CD 用 `mega-drive-3-button`）。端口号在 0–7 内且不可重复。
+`game-gear-built-in`、`game-boy-built-in`、`gba-built-in`、`ps1-digital-pad`、`ps1-dualshock-analog`、`pce-pad`、`saturn-pad` 或 `psp-controls`（Mega CD 用 `mega-drive-3-button`）。端口号在 0–7 内且不可重复。
 
 持久化 `kind` 与 `FCEngineC` ABI v2 一一对应：`nes-battery`、`fds-side`、
 `neogeo-backup-ram`、`neogeo-memory-card`、`cps1-eeprom`、`mega-drive-sram`、
@@ -252,6 +253,16 @@ BIOS 按槽放在资料库根目录：`saturn-bios-japan.bin`、`saturn-bios-ove
 `bios.saturn` 与 `bios.megaCD` 同形（键为 `japan`/`overseas`）。只接受 MAME（`85388fbf`）`sega/sat_console.cpp` 的 saturnjp
 （v1.00、v1.003、v1.01）、saturn/saturneu（海外 v1.00a、v1.01a）、vsaturn、hisaturn（v1.01、v1.02）共 8 个映像（按 SHA-1；
 `lib/saturn.js` 的 `SATURN_BIOSES`，即 `FCROMIdentifyBIOS.c`）；同一槽的新上传覆盖旧的。公开 SPK/Docker 包不得含土星 BIOS 或 `.fcsat`。
+
+PSP（2026-11-15 加入）：ROM 是 UMD 镜像本身，原样发布、客户端原地读取：`.iso`（ISO 9660，2048 字节逻辑块，单卷）或
+`.cso`（CISO v0/v1，每块 raw deflate，索引最高位表示未压缩块）。清单只能是 v2。型号 `psp`；板卡固定 `psp-umd-disc`、无 feature；
+端口 0 一个 `psp-controls`；不声明固件（核心为 HLE）与持久化（Memory Stick 是客户端各自保留的私有目录，存档不经服务器同步）。
+`region` 按 PARAM.SFO 的 DISC_ID 第 3 个字母（U 美、E 欧、J 日、A/H 亚、K 韩，其余 `world`），客户端不据此限制运行。
+是否为 PSP 按内容判定（PPSSPP `1aebad2c` `Loaders.cpp::Identify_File`）：主卷描述符系统 ID 为 `PLAYSTATION` 的是 PlayStation
+光盘、`PS3` 开头的是 PS3 光盘，均拒收；其余必须有 `PSP_GAME/PARAM.SFO`（PSF，TITLE/DISC_ID/DISC_VERSION/PSP_SYSTEM_VER/CATEGORY
+为 UTF-8 字符串）与 `PSP_GAME/SYSDIR/EBOOT.BIN`（`lib/psp.js`，规则同客户端核心 `fc_psp_inspect_disc`）。`emulation.pspDisc`
+记录 DISC_ID、TITLE、DISC_VERSION、PSP_SYSTEM_VER、CATEGORY、容器、镜像与 EBOOT 大小，客户端可忽略。ZSO/DAX/CHD 压缩的
+PSP 镜像与 PBP 不收。公开 SPK/Docker 包不得含 PSP 镜像。
 
 PC Engine / TurboGrafx-16 HuCard（2026-10-08 加入）：ROM 是 `.pce`（可带 512 字节拷贝机头），清单只能是 v2。`region` 与 `model`
 成对：日版卡 `japan` + `pc-engine`，美版卡 `usa` + `turbografx-16`。卡属于哪台主机按存储镜像（去掉拷贝机头、不做按位倒序）

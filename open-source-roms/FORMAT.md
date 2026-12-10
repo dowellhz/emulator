@@ -104,7 +104,9 @@ Falling.png
 - `bytes` 必须等于文件的实际字节数。
 - `sha256` 必须等于文件内容的 SHA-256，并使用 64 位小写十六进制字符。
 - NES ROM 使用 `.nes`；封面推荐 `.png`，也支持 `.jpg`、`.jpeg` 和 `.webp`。
-- 单个 ROM 最大 512 MiB（PlayStation 光盘包 `.fcps1`、Mega CD 光盘包 `.fcmcd`、PC Engine CD 光盘包 `.fcpcecd`、Sega Saturn 光盘包 `.fcsat` 每张盘最大 1 GiB、整包最大 4 GiB），单张封面最大 32 MiB，资料库最多 5000 个游戏。
+- 单个 ROM 最大 512 MiB（PlayStation 光盘包 `.fcps1`、Mega CD 光盘包 `.fcmcd`、PC Engine CD 光盘包 `.fcpcecd`、Sega Saturn 光盘包 `.fcsat` 每张盘最大 1 GiB、整包最大 4 GiB；PSP UMD 镜像 `.iso`/`.cso` 最大 4 GiB），单张封面最大 32 MiB，资料库最多 5000 个游戏。
+
+Nintendo DS 使用 v2 清单，`system` 为 `nintendods`。单个 ROM 保留为原始 `.nds`，大小为 512 字节到 512 MiB，包含可直接启动的两段 NTR 程序。可上传原始 .nds 或仅含一个 .nds 镜像的 ZIP，入库后保留原始镜像字节，并把 ZIP 作为源文件保存。硬件声明使用 `nintendo-ds` 模型、`nds-cartridge` 板型和端口 0 的 `nds-built-in`，固件和持久化数组为空。卡带电池数据和即时存档留在客户端各自的私有目录。
 
 macOS 可使用以下命令生成完整性字段：
 
@@ -131,6 +133,27 @@ shasum -a 256 'Falling.nes'
 `sourceROM.path` 同样相对于本游戏清单。它是用户原始 ROM 内容的来源说明，不是 App 私有索引。游戏 ID 保持不变，原包和供芯片的资料库文件均不被覆盖。完整的 ZIP/7z 不因这个功能重新打包；已有客户端可忽略 `sourceROM`，继续按 `rom` 加载。
 
 存档仍校验运行 ROM 的 SHA-256。旧的不完整包变成完整运行包后，旧存档不会通过修改哈希强行迁移。BIOS、设备固件和 CPS2/CPS3 key 继续遵循各自的校验与存储规则，不能用其他版本的文件代替。
+
+### 同时使用 NAND 和光盘的街机游戏
+
+对下表的街机驱动，`rom` 描述含该版完整三片 NAND 的 ZIP 或 7z。清单顶层的 `arcadeDisc` 描述第二个运行资源，包含 `path`、`bytes`、`sha256` 和 `chdSHA1`。
+
+- `arcadeDisc.path` 是相对于清单的安全 `.chd` 路径，例如 `media/nm-002.chd`。便携的 `.fcgame.zip` 包含清单和两个文件。托管资料库从两个路径分别提供原文件。
+- `bytes` 和 `sha256` 对应实际 CHD 文件。`chdSHA1` 是通过解码内容及轨道元数据验证的 CHD 整体 SHA-1，使用 40 位小写十六进制。
+- 游戏需要两份均通过校验的资源。存档绑定光盘内容身份，其 32 字节值为 UTF‑8 字符串 `FC-ARCADE-CD-1` 与 CHD 整体 SHA-1 的 20 个原始字节拼接后的 SHA-256。重压缩相同的盘片无需更换存档身份。
+
+| 驱动 | 对应 CHD | 整体 SHA-1 |
+| --- | --- | --- |
+| `taiko2`（TK21 Ver.C） | `nm-002.chd` | `cede127f3d87f894ccaa1d77c8b279f209f6a8e4` |
+| `taiko3`（TK31 Ver.A） | `nm-003.chd` | `9af3491c7fae51a311ff37657410145e67a3046a` |
+| `taiko4`（TK41 Ver.A） | `tk-41.chd` | `6a5b960e792e4b291cdcc9e5ac4bcf84967e30e7` |
+| `taiko5`（TK51 Ver.A） | `tk-5.chd` | `7e1b66d3f5d51faecdcd0f70cf3969ef6e6dca0d` |
+| `taiko6`（TK61 Ver.A） | `tk-6.chd` | `ca8b8dfccc2022094c428b5e0b6391a77ec351f4` |
+| `taikort`（TKN1 Ver.A） | `tk-n.chd`（重建盘） | `3987d163a47dd8616b7c15dbbbaea75f0762cce3` |
+
+`tk-n.chd` 是使用原盘散文件重建的已知版本，MAME 标记为 `BAD_DUMP`。导入仍校验上表的整体 SHA-1。
+
+一个 NAND 归档可包含多个版本。每个游戏的清单分别给出准确的驱动和对应光盘，各版独立存档。资料库服务、网页试玩和 Android 按 NAND 归档大小和解压总大小中较大的一项应用上限。一套的上限是 64 MiB，随后每多校验一套完整芯片，增加 48 MiB。两套至六套分别允许 112、160、208、256 和 304 MiB。共享核心与 Apple 的专用光盘入口也会在任一大小超过 256 MiB 时验证全部六套 NAND 指纹。
 
 ## 4. 简易目录与 HTTP 的区别
 
