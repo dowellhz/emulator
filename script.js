@@ -132,12 +132,4 @@ document.querySelectorAll('[data-hero-art]').forEach((hero) => {
   });
 });
 
-document.querySelectorAll('[data-shader-compare]').forEach((box) => {
-  const range = box.querySelector('[data-shader-range]');
-  if (!range) return;
-  const sync = () => box.style.setProperty('--split', `${range.value}%`);
-  range.addEventListener('input', sync);
-  sync();
-});
-
 document.documentElement.classList.add('js-ready');

@@ -122,36 +122,14 @@ button,a,summary{touch-action:manipulation}
 .benefit>.micro-label{position:absolute;right:0;top:24px;color:var(--muted)}
 .benefit h3{font-size:18px;margin:0 0 14px}
 .benefit p{font-size:13px;color:var(--muted);margin:0;line-height:1.9}
-.bento-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:28px}
-.bento-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px}
-.bento-span-7{grid-column:span 7}
-.bento-span-5{grid-column:span 5}
-.bento-span-4{grid-column:span 4}
-.bento-span-6{grid-column:span 6}
-.bento-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font:10px var(--mono);letter-spacing:.1em;color:var(--red);text-transform:uppercase}
-.bento-meta span:last-child{color:var(--muted)}
-.bento-card h3{font-size:20px;margin:0}
+.bento-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.bento-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.bento-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;color:var(--ink)}
+.bento-meta svg{width:28px;height:28px;flex:none}
+.bento-meta span{font:9px var(--mono);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.bento-card h3{font-size:19px;margin:0}
 .bento-card>p{font-size:13px;color:var(--muted);margin:0;line-height:1.85}
-.shader-compare{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(20,43,40,.22);background:#12241f;height:164px;user-select:none;margin-top:auto}
-.shader-layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px;font-family:var(--mono);color:#e9f4e4}
-.shader-raw{background:linear-gradient(135deg,#18352d 0%,#234b3f 100%);image-rendering:pixelated}
-.shader-crt{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0px,rgba(0,0,0,.28) 2px,transparent 2px,transparent 4px),radial-gradient(circle at 50% 45%,#285648 0%,#0f221c 100%);clip-path:inset(0 calc(100% - var(--split,52%)) 0 0);text-shadow:0 0 8px rgba(198,221,187,.55)}
-.shader-tag{font-size:9px;letter-spacing:.12em;opacity:.82}
-.shader-stage{display:flex;align-items:center;gap:14px}
-.shader-sprite{width:46px;height:46px;border-radius:6px;background:linear-gradient(135deg,var(--red) 50%,#e9a444 50%);border:2px solid rgba(255,255,255,.28);flex:none}
-.shader-crt .shader-sprite{filter:blur(.35px) saturate(1.15);box-shadow:0 0 12px rgba(200,62,48,.55)}
-.shader-stage strong{display:block;font-size:13px;letter-spacing:.04em}
-.shader-stage small{font-size:10px;opacity:.75}
-.shader-divider{position:absolute;top:0;bottom:0;left:var(--split,52%);width:2px;background:var(--white);box-shadow:0 0 8px rgba(0,0,0,.35);pointer-events:none}
-.shader-divider:after{content:'⇄';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--white);color:var(--ink);font-size:12px;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-.shader-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:3}
-.sync-flow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:auto;padding:16px;border-radius:8px;background:var(--paper);border:1px solid var(--line)}
-.sync-node{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:12px}
-.sync-node strong{display:block;font-size:12px;margin-bottom:4px}
-.sync-node span{font:10px var(--mono);color:var(--muted)}
-.sync-arrow{font:11px var(--mono);color:var(--red);text-align:center}
-.pad-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
-.pad-badges span{font:10px var(--mono);padding:7px 11px;border-radius:4px;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft)}
+.bento-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:10px var(--mono);color:var(--muted);letter-spacing:.04em}
 .systems-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .system-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
 .system-card:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(20,43,40,.06)}
@@ -206,7 +184,7 @@ details[open]>summary .detail-plus{transform:rotate(45deg)}
 .diagram-devices span{font-size:9px;white-space:nowrap}
 .library-diagram>p{font-size:10px;color:var(--muted);text-align:center;line-height:1.8;margin:30px 0 0}
 .home-download{background:var(--night);color:var(--white);padding-block:60px}
-.home-download .eyebrow{color:#c7d9b5}
+.home-download .eyebrow{color:#c7d9b5;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.16)}
 .home-download h2 em{color:#c5d9b2}
 .home-download .section-heading>p{color:#b9c6b2}
 .app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -467,8 +445,6 @@ html:not(.js-ready) .home-hero,html:not(.js-ready) .installation,html:not(.js-re
 .system-item summary strong{font-size:19px}
 .system-item summary{gap:15px}
 .bento-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.bento-span-7,.bento-span-5,.bento-span-4,.bento-span-6{grid-column:span 1}
-.bento-span-7{grid-column:span 2}
 .systems-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .library-steps{grid-template-columns:1fr}
 .shared-library{grid-template-columns:1fr;gap:36px;padding-block:60px 72px}
@@ -563,11 +539,8 @@ html:not(.js-ready) .home-hero,html:not(.js-ready) .installation,html:not(.js-re
 .benefit>.micro-label{display:none}
 .benefit h3{font-size:17px;margin-bottom:10px}
 .benefit p{font-size:12px;line-height:1.95}
-.bento-grid{grid-template-columns:1fr;gap:14px;margin-top:30px}
-.bento-span-7,.bento-span-5,.bento-span-4,.bento-span-6{grid-column:span 1}
-.bento-card{padding:22px}
-.sync-flow{grid-template-columns:1fr;gap:8px}
-.sync-arrow{transform:rotate(90deg)}
+.bento-grid{grid-template-columns:1fr;gap:12px;margin-top:22px}
+.bento-card{padding:20px}
 .home-systems{padding-block:54px}
 .systems-grid{grid-template-columns:1fr;gap:12px}
 .systems-list{grid-template-columns:1fr}
