@@ -1,6 +1,6 @@
 /* Retro Console — warm paper, evergreen ink, vermilion controls. */
 :root {
---header-height:88px; --header-gap:42px; --section-space:104px; --section-gap:36px;
+--header-height:88px; --header-gap:32px; --section-space:64px; --section-gap:28px;
 --ink:#142b28; --ink-soft:#304842; --muted:#60716a;
 --paper:#f3f0e8; --paper-deep:#e9e5db; --white:#fffdf8;
 --red:#c83e30; --red-dark:#a82d23; --mint:#c6ddbb; --teal:#214d41; --night:#142e27;
@@ -262,12 +262,12 @@ details[open]>summary .detail-plus{transform:rotate(45deg)}
 .site-footer>div>span{width:100%;font:8px var(--mono);text-align:right;margin-top:4px}
 .site-footer a:hover{color:var(--red)}
 /* Server page */
-.server-hero { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr) 340px; padding-block: calc(var(--header-height) + var(--header-gap)) 48px; }
-.server-hero h1 { font-size: clamp(53px, 6.3vw, 86px); }
+.server-hero { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) 340px; padding-block: calc(var(--header-height) + var(--header-gap)) 36px; }
+.server-hero h1 { font-size: clamp(48px, 5.8vw, 76px); }
 .server-hero h1 em { color: var(--red); font-style: normal; }
-.server-hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: 15px; line-height: 1.95; margin: 28px 0; max-width: 690px; }
-.server-download-options { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
-.server-download-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; min-height: 164px; padding: 24px; transition: box-shadow .2s ease, transform .2s ease; }
+.server-hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: 15px; line-height: 1.85; margin: 20px 0; max-width: 690px; }
+.server-download-options { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
+.server-download-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 152px; padding: 22px; transition: box-shadow .2s ease, transform .2s ease; }
 .server-download-card:hover { box-shadow: 0 18px 40px rgba(7, 21, 20, .13); transform: translateY(-2px); }
 .server-download-card.featured { background: var(--night); border-color: var(--night); color: white; }
 .server-download-card > span { color: var(--red); font-family: var(--mono); font-size: 9px; letter-spacing: .08em; margin-bottom: 12px; text-transform: uppercase; }
@@ -294,7 +294,7 @@ details[open]>summary .detail-plus{transform:rotate(45deg)}
 .server-steps h3 { font-size: 17px; margin: 0 0 9px; }
 .server-steps p { color: var(--muted); font-size: 13px; line-height: 1.85; margin: 0; }
 .server-steps code, .server-notice code, .server-synology code { background: rgba(16, 32, 31, .07); border-radius: 4px; font-family: var(--mono); font-size: .88em; padding: 2px 5px; }
-.server-synology { background: var(--white); border: 1px solid var(--line); border-radius: 18px; display: grid; gap: 40px; grid-template-columns: .9fr 1.6fr; margin-bottom: 24px; padding: 44px; }
+.server-synology { background: var(--white); border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 36px; grid-template-columns: .9fr 1.6fr; margin-bottom: 24px; padding: 36px; }
 .server-synology h2 { font-size: clamp(35px, 4vw, 54px); }
 .server-synology ol { display: grid; grid-template-columns: repeat(2, 1fr); list-style: none; margin: 0; padding: 0; }
 .server-synology li { border-left: 1px solid var(--line); padding: 12px 24px 28px; }
@@ -302,7 +302,7 @@ details[open]>summary .detail-plus{transform:rotate(45deg)}
 .server-synology li:nth-child(n+3) { border-top: 1px solid var(--line); padding-top: 28px; }
 .server-synology li > span { color: var(--red); font-family: var(--mono); font-size: 9px; }
 .server-synology li p { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 18px 0 0; }
-.server-notice { align-items: start; background: var(--red); border-radius: 18px; color: white; display: grid; gap: 48px; grid-template-columns: 1fr 1fr; margin-bottom: var(--section-space); padding: 48px; }
+.server-notice { align-items: start; background: var(--red); border-radius: 12px; color: white; display: grid; gap: 40px; grid-template-columns: 1fr 1fr; margin-bottom: var(--section-space); padding: 40px; }
 .server-notice .eyebrow { color: rgba(255, 255, 255, .7); }
 .server-notice h2 { font-size: clamp(40px, 4.8vw, 63px); }
 .server-notice > div:last-child p { color: rgba(255, 255, 255, .72); font-size: 13px; line-height: 2; margin: 0 0 20px; }
