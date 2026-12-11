@@ -264,6 +264,18 @@ PSP（2026-11-15 加入）：ROM 是 UMD 镜像本身，原样发布、客户端
 记录 DISC_ID、TITLE、DISC_VERSION、PSP_SYSTEM_VER、CATEGORY、容器、镜像与 EBOOT 大小，客户端可忽略。ZSO/DAX/CHD 压缩的
 PSP 镜像与 PBP 不收。公开 SPK/Docker 包不得含 PSP 镜像。
 
+PSP 多碟游戏（2026-12-07 加入，`FCEmulatorMac/PSP_MULTIDISC_DESIGN_20261206.md`）：`emulation.pspDisc` 另记 PARAM.SFO 的
+int32 字段 `discNumber`/`discTotal`（DISC_NUMBER/DISC_TOTAL，格式 0x0404；SFO 没有时不写）。服务端只按 PARAM.SFO 自动归组
+（`lib/service/psp-disc-consolidation.js`）：`discTotal`=N（2–8）、盘号正好 1..N 各一张、CATEGORY/DISC_VERSION/PSP_SYSTEM_VER/REGION
+相同、DISC_ID 前缀相同且编号随盘号连续、TITLE 去掉末尾盘号标记后相同，全部满足才合并；任何冲突整组跳过，`discTotal`=1 的合盘版
+（例如汉化合盘版）从不参与。镜像不重新打包：新建一个父条目，`rom` 是第 1 张盘（硬链接到第 1 张盘条目的镜像，不占额外空间），
+`emulation.pspDiscSet = { "version": 1, "discs": [...] }` 按盘号列出全部盘，每项有 `discNumber`、`discID`、`bytes`、`sha256`、
+`container`（`iso`/`cso`）、`childID`（原单盘条目 ID，仅供参考），以及包内相对路径 `path`（第 2 张起放在 `discs/`，同为硬链接）。
+`discs[0]` 必须与 `rom` 相同。硬链接做不到时（跨卷、文件系统不支持），第 1 张盘复制进父条目（`rom` 必须在包内），第 2 张起
+改写 `libraryPath`（相对资料库根目录、指向原单盘条目自己的镜像）而不写 `path`；客户端两者都要接受，同样按 `sha256` 校验。
+原单盘条目全部保留（ID、ROM、SHA、存档不变），只加 `emulation.discSetParentID` = 父条目 ID，含义与 PS1/土星相同：只是显示提示，
+新客户端在父条目有效时隐藏子盘；不认识 `pspDiscSet` 的老客户端把父条目当第 1 张单盘启动。冷启动默认第 1 张盘。
+
 PC Engine / TurboGrafx-16 HuCard（2026-10-08 加入）：ROM 是 `.pce`（可带 512 字节拷贝机头），清单只能是 v2。`region` 与 `model`
 成对：日版卡 `japan` + `pc-engine`，美版卡 `usa` + `turbografx-16`。卡属于哪台主机按存储镜像（去掉拷贝机头、不做按位倒序）
 的 SHA-1 判定：在 MAME 软件表 `hash/tg16.xml`（85388fbf，98 张，CC0-1.0；共享识别库 `FCROMIdentifyC` 的 `FCROMIdentifyPCEngineTG16.inc`）里的是美版卡，其余都是日版卡。
