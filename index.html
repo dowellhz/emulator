@@ -18,8 +18,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <script src="language.js?v=7c945b831b"></script>
-<link rel="stylesheet" href="styles.css?v=ae82582086">
-<script src="script.js?v=56313321a7" defer></script>
+<link rel="stylesheet" href="styles.css?v=20261211">
+<script src="script.js?v=20261211" defer></script>
 </head>
 <body class="home-page" id="top">
 <a class="skip-link" href="#main">跳到正文</a>
@@ -42,18 +42,23 @@
 <div class="hero-platforms"><span>iPhone</span><span>Apple TV</span><span>Android TV</span><span>macOS</span>
 </div>
 </div>
-    <div class="home-hero-art"><span class="hero-art-label">把下一局，留给自己。</span>
+    <div class="home-hero-art" data-hero-art><span class="hero-art-label">把下一局，留给自己。</span>
 <div class="hero-disc" aria-hidden="true">
 </div>
 <div class="hero-television">
 <div class="television-top"><span aria-hidden="true"></span><span>RETRO CONSOLE</span>
-</div><img src="assets/android-library.png" alt="Retro Console Android TV 实际资料库界面，展示项目原创游戏" width="2400" height="1080" fetchpriority="high" decoding="async">
+</div><img data-hero-screen src="assets/android-library.png" alt="Retro Console Android TV 实际资料库界面，展示项目原创游戏" width="2400" height="1080" fetchpriority="high" decoding="async">
 <div class="television-bottom"><span>RETRO CONSOLE</span><i aria-hidden="true"></i>
 </div>
 </div>
 <div class="tv-foot" aria-hidden="true">
 </div>
-<div class="hero-art-footer"><span class="live-dot"></span><span>自己的收藏，熟悉的手感。</span><span class="hero-screen-source">ANDROID TV</span>
+<div class="hero-art-footer"><span class="live-dot"></span><span>自己的收藏，熟悉的手感。</span><span class="hero-screen-source" data-hero-source>ANDROID TV</span>
+</div>
+<div class="hero-platforms" role="group" aria-label="切换设备界面预览" style="margin-top:20px;justify-content:center">
+  <button type="button" class="hero-platform-btn active" aria-pressed="true" data-hero-switch data-hero-src="assets/android-library.png" data-hero-alt="Retro Console Android TV 实际资料库界面" data-hero-label="ANDROID TV">Android TV</button>
+  <button type="button" class="hero-platform-btn" aria-pressed="false" data-hero-switch data-hero-src="assets/install-macos-zh.png" data-hero-alt="Retro Console macOS 本地 ROM 管理界面" data-hero-label="MACOS">macOS</button>
+  <button type="button" class="hero-platform-btn" aria-pressed="false" data-hero-switch data-hero-src="assets/server-library.png" data-hero-alt="Retro Console 资料库服务器网页界面" data-hero-label="LIBRARY SERVER">Library Server</button>
 </div>
 </div>
   </section>
@@ -127,18 +132,47 @@
 <figcaption>手柄示意图</figcaption>
 </figure>
 </div>
-<div class="benefits">
-<article class="benefit"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10h12c4 0 5 3 6 8l1 5c.5 4-3 5-5 2l-3-3H11l-3 3c-2 3-5.5 2-5-2l1-5c1-5 2-8 6-8Z"/><path d="M8 16h8m-4-4v8M22 15h.01M25 18h.01"/></svg><span class="micro-label">01</span>
-<h3>手柄在手，操作顺手。</h3>
-<p>用蓝牙或 USB 手柄浏览、选择与游玩。左肩打开暂停菜单，右肩开始游戏。</p>
+<div class="bento-grid">
+<article class="bento-card bento-span-7">
+  <div class="bento-meta"><span>DISPLAY ENGINE</span><span>PIXEL &amp; ASPECT</span></div>
+  <h3>像素锐利，或显像管温润，顺手切换。</h3>
+  <p>按游戏原始比例利用可用画面，横版与竖版各得其所；拖动下方滑块对比像素与扫描线质感。</p>
+  <div class="shader-compare" data-shader-compare>
+    <div class="shader-layer shader-raw">
+      <span class="shader-tag">RAW PIXEL PERFECT</span>
+      <div class="shader-stage"><div class="shader-sprite"></div><div><strong>STAGE 01 · 100% SHARP</strong><small>原始整数像素网格</small></div></div>
+      <span class="shader-tag">60 FPS · ORIGINAL ASPECT</span>
+    </div>
+    <div class="shader-layer shader-crt">
+      <span class="shader-tag">CRT SCANLINE MODE</span>
+      <div class="shader-stage"><div class="shader-sprite"></div><div><strong>STAGE 01 · TRINITRON FEEL</strong><small>模拟显像管扫描线温润质感</small></div></div>
+      <span class="shader-tag">SCANLINE · PHOSPHOR GLOW</span>
+    </div>
+    <div class="shader-divider" aria-hidden="true"></div>
+    <input class="shader-range" type="range" min="10" max="90" value="52" aria-label="像素与扫描线对比滑块" data-shader-range>
+  </div>
 </article>
-<article class="benefit"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h19l4 4v22H4V3Z"/><path d="M10 3v9h12V3M10 29V19h12v10"/></svg><span class="micro-label">02</span>
-<h3>歇一会儿，待会儿继续。</h3>
-<p>在游戏菜单里存档、读档与继续，把时间留给真正想玩的那一局。</p>
+<article class="bento-card bento-span-5">
+  <div class="bento-meta"><span>SEAMLESS SYNC</span><span>ICLOUD / LAN</span></div>
+  <h3>客厅打到一半，出门接着闯关。</h3>
+  <p>在游戏菜单里随时存档、读档与继续；Apple 生态支持同步存档，也可直接连接自己的家庭资料库服务器。</p>
+  <div class="sync-flow" role="img" aria-label="客厅 Apple TV 或 Mac 存档后，可在 iPhone 上继续游玩">
+    <div class="sync-node"><strong>Apple TV / Mac</strong><span>即时存档 · 已保存</span></div>
+    <div class="sync-arrow">⇄<br>SYNC</div>
+    <div class="sync-node"><strong>iPhone</strong><span>读取进度 · 继续</span></div>
+  </div>
 </article>
-<article class="benefit"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="2"/><path d="M7 14V9h5m8 0h5v5M7 18v5h5m8 0h5v-5"/></svg><span class="micro-label">03</span>
-<h3>画面舒展，比例依旧。</h3>
-<p>按游戏原始比例利用可用画面，横版与竖版各得其所，熟悉的像素不走样。</p>
+<article class="bento-card bento-span-6">
+  <div class="bento-meta"><span>CONTROLLERS</span><span>BLUETOOTH &amp; USB</span></div>
+  <h3>手柄在手，操作顺手。</h3>
+  <p>原生适配主流蓝牙与 USB 手柄。统一肩键设计：左肩打开暂停菜单，右肩开始游戏，不用在游戏里来回摸索。</p>
+  <div class="pad-badges"><span>Xbox</span><span>DualSense</span><span>Switch Pro</span><span>8BitDo</span><span>MFi / USB</span></div>
+</article>
+<article class="bento-card bento-span-6">
+  <div class="bento-meta"><span>SCREEN LAYOUT</span><span>LANDSCAPE &amp; PORTRAIT</span></div>
+  <h3>画面舒展，比例依旧。</h3>
+  <p>充分贴合电视、平板与手机屏幕，同时严格保持游戏原始画面比例，横版动作与竖版街机各得其所。</p>
+  <div class="pad-badges"><span>4:3 客厅大屏</span><span>3:4 竖屏街机</span><span>双屏掌机</span><span>自定义按键布局</span></div>
 </article>
 </div>
 </div>
@@ -152,49 +186,43 @@
 </div>
 <p>展开查看主机与准备事项。具体系统范围和游戏兼容性，以你安装的客户端公开版本为准。</p>
 </div>
-<div class="systems-list">
-<details class="system-item">
-<summary><span class="system-number">01</span><span><small>NINTENDO</small><strong>红白机与超任</strong></span><span class="detail-plus" aria-hidden="true">+</span>
-</summary>
-<div class="system-detail">
-<p>NES / Famicom · FDS<br>SNES / Super Famicom</p><small>FDS 磁碟游戏需另备 BIOS。</small><a href="install.html#rom-formats">格式与准备方法 ↗</a>
-</div>
-</details>
-<details class="system-item">
-<summary><span class="system-number">02</span><span><small>SEGA</small><strong>世嘉游戏机</strong></span><span class="detail-plus" aria-hidden="true">+</span>
-</summary>
-<div class="system-detail">
-<p>Mega Drive / Genesis · Mega CD / Sega CD<br>32X · Master System · Game Gear · SG-1000</p><small>Mega CD、32X 需对应 BIOS。</small><a href="install.html#rom-formats">格式与准备方法 ↗</a>
-</div>
-</details>
-<details class="system-item">
-<summary><span class="system-number">03</span><span><small>HANDHELD</small><strong>经典掌机</strong></span><span class="detail-plus" aria-hidden="true">+</span>
-</summary>
-<div class="system-detail">
-<p>Game Boy · Game Boy Color · Game Boy Advance<br>WonderSwan / Color · Neo Geo Pocket / Color</p><small>部分机型需另备 BIOS。</small><a href="install.html#rom-formats">格式与准备方法 ↗</a>
-</div>
-</details>
-<details class="system-item">
-<summary><span class="system-number">04</span><span><small>ATARI</small><strong>Atari 游戏机</strong></span><span class="detail-plus" aria-hidden="true">+</span>
-</summary>
-<div class="system-detail">
-<p>Atari 2600 · Atari 5200 · Atari 7800</p><small>5200、7800 需对应 BIOS。</small><a href="install.html#rom-formats">格式与准备方法 ↗</a>
-</div>
-</details>
-<details class="system-item">
-<summary><span class="system-number">05</span><span><small>DISC & CARTRIDGE</small><strong>光盘与卡带</strong></span><span class="detail-plus" aria-hidden="true">+</span>
-</summary>
-<div class="system-detail">
-<p>PlayStation (PS1)<br>PC Engine / TurboGrafx-16 · PC Engine CD</p><small>PS1、PC Engine CD 需 BIOS / System Card。</small><a href="install.html#rom-formats">格式与准备方法 ↗</a>
-</div>
-</details>
-<details class="system-item">
-<summary><span class="system-number">06</span><span><small>ARCADE</small><strong>熟悉的街机厅</strong></span><span class="detail-plus" aria-hidden="true">+</span>
-</summary>
-<div class="system-detail">
-<p>Neo Geo · Capcom · SEGA · Konami · Taito<br>IGS PGM</p><small>需匹配的完整 ROM 集，按游戏准备 BIOS / Key。</small><a href="install.html#rom-formats">格式与准备方法 ↗</a>
-</div>
-</details>
+<div class="systems-grid">
+<article class="system-card">
+  <div class="system-card-top"><span class="system-badge">FC / SFC</span><span class="system-era">NINTENDO · 8/16-BIT</span></div>
+  <h3>红白机与超任</h3>
+  <p>完整支持 NES / Famicom、FDS 磁碟机（需另备 BIOS）以及 SNES / Super Famicom 与常见特殊芯片。</p>
+  <div class="system-card-foot"><span>.nes · .fds · .sfc · .smc</span><a href="install.html#rom-formats">准备方法 ↗</a></div>
+</article>
+<article class="system-card">
+  <div class="system-card-top"><span class="system-badge">SEGA</span><span class="system-era">1983–1995 · CONSOLES</span></div>
+  <h3>世嘉游戏机</h3>
+  <p>涵盖 Mega Drive / Genesis、Mega CD / Sega CD、32X、Master System、Game Gear 与 SG-1000（CD/32X 需 BIOS）。</p>
+  <div class="system-card-foot"><span>.md · .bin · .chd · .32x</span><a href="install.html#rom-formats">准备方法 ↗</a></div>
+</article>
+<article class="system-card">
+  <div class="system-card-top"><span class="system-badge">HANDHELD</span><span class="system-era">1989–2004 · PORTABLE</span></div>
+  <h3>经典掌机</h3>
+  <p>支持 Game Boy、GBC、GBA、WonderSwan / Color、Neo Geo Pocket / Color，部分版本支持 Nintendo DS。</p>
+  <div class="system-card-foot"><span>.gb · .gbc · .gba · .nds</span><a href="install.html#rom-formats">准备方法 ↗</a></div>
+</article>
+<article class="system-card">
+  <div class="system-card-top"><span class="system-badge">ATARI</span><span class="system-era">1977–1986 · CLASSIC</span></div>
+  <h3>Atari 游戏机</h3>
+  <p>支持 Atari 2600、Atari 5200 与 Atari 7800，还原早期家用机卡带操作与拨动开关体验（5200/7800 需 BIOS）。</p>
+  <div class="system-card-foot"><span>.a26 · .a52 · .a78 · .bin</span><a href="install.html#rom-formats">准备方法 ↗</a></div>
+</article>
+<article class="system-card">
+  <div class="system-card-top"><span class="system-badge">DISC &amp; PCE</span><span class="system-era">CD-ROM · HU-CARD</span></div>
+  <h3>光盘与卡带主机</h3>
+  <p>支持 PlayStation (PS1) 与 PC Engine / TurboGrafx-16 / PC Engine CD，需准备对应 BIOS 或 System Card。</p>
+  <div class="system-card-foot"><span>.chd · .cue/.bin · .pce</span><a href="install.html#rom-formats">准备方法 ↗</a></div>
+</article>
+<article class="system-card">
+  <div class="system-card-top"><span class="system-badge">ARCADE</span><span class="system-era">COIN-OP · TATE</span></div>
+  <h3>熟悉的街机厅</h3>
+  <p>支持 Neo Geo、Capcom、SEGA、Konami、Taito 与 IGS PGM 等基板，需匹配完整 ROM 集与 BIOS / Key。</p>
+  <div class="system-card-foot"><span>.zip · .7z (FBNeo / MAME)</span><a href="install.html#rom-formats">准备方法 ↗</a></div>
+</article>
 </div>
 <div class="systems-footnote">
 <p>macOS 1.5.0 下载版另支持 Nintendo 64 与世嘉土星（Sega Saturn）。</p>
@@ -208,6 +236,11 @@
 <h2 id="library-title">一个资料库。<br><em>自己的每一块屏幕。</em>
 </h2>
 <p>把 ROM、封面与分类整理在自己的电脑或 NAS，再用客户端访问。服务器是共享收藏的一种选择，Mac 本地游玩可以直接开始。</p><a class="text-link" href="server.html">了解自建资料库 <span aria-hidden="true">→</span></a>
+<div class="library-steps">
+  <div class="library-step"><span>01</span><strong>上传或挂载目录</strong><small>支持网页直传或直接挂载现有 ROM 文件夹。</small></div>
+  <div class="library-step"><span>02</span><strong>校验与匹配封面</strong><small>自动识别文件哈希、补全封面与标准清单。</small></div>
+  <div class="library-step"><span>03</span><strong>多端局域网直连</strong><small>iPhone、Apple TV、Android TV 与 Mac 共用一库。</small></div>
+</div>
 </div>
 <div class="library-diagram" role="img" aria-label="自己的电脑或 NAS 存放共享资料库，iPhone、Apple TV、Android TV 和 Mac 通过局域网连接">
 <div class="diagram-source"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="3"/><path d="M5 12h22M5 21h22M10 8h.01M10 17h.01M10 25h.01"/></svg>

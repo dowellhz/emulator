@@ -113,4 +113,31 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
   });
 });
 
+document.querySelectorAll('[data-hero-art]').forEach((hero) => {
+  const buttons = [...hero.querySelectorAll('[data-hero-switch]')];
+  const img = hero.querySelector('[data-hero-screen]');
+  const sourceLabel = hero.querySelector('[data-hero-source]');
+  if (!buttons.length || !img || !sourceLabel) return;
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      img.src = btn.dataset.heroSrc;
+      img.alt = btn.dataset.heroAlt || img.alt;
+      sourceLabel.textContent = btn.dataset.heroLabel || '';
+    });
+  });
+});
+
+document.querySelectorAll('[data-shader-compare]').forEach((box) => {
+  const range = box.querySelector('[data-shader-range]');
+  if (!range) return;
+  const sync = () => box.style.setProperty('--split', `${range.value}%`);
+  range.addEventListener('input', sync);
+  sync();
+});
+
 document.documentElement.classList.add('js-ready');
