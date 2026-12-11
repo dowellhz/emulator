@@ -73,7 +73,7 @@ button,a,summary{touch-action:manipulation}
 .hero-disc{position:absolute;z-index:-1;width:390px;height:390px;border-radius:50%;right:5%;top:15px;background:#dfdfcf}
 .hero-disc:after{content:'';position:absolute;inset:18px;border:1px solid rgba(20,43,40,.08);border-radius:50%}
 .hero-television{position:relative;padding:0 12px;background:#1b302a;border:2px solid #32443b;border-radius:15px;box-shadow:0 32px 40px -24px rgba(19,36,27,.6);transform:rotate(-3deg);z-index:2}
-.hero-television img{width:100%;height:auto;aspect-ratio:20/9;object-fit:contain;border-radius:4px}
+.hero-television img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#0f1d18;border-radius:4px}
 .television-top{height:18px;display:flex;align-items:center;justify-content:space-between;padding-inline:3px;color:#8f9c8c;font:5px var(--mono);letter-spacing:.18em}
 .television-top>span:first-child{width:32px;height:2px;background:#46564b}
 .television-bottom{display:flex;align-items:center;justify-content:space-between;height:31px;font:7px var(--mono);letter-spacing:.17em;color:#b8bfa9;padding-inline:5px}
