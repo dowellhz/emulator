@@ -5,7 +5,7 @@
     <meta property="og:url" content="https://getretroconsole.com/en/privacy.html">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#120f0e">
-    <meta name="description" content="Privacy policy for Retro Console on Android TV, Apple TV, macOS, and the library server.">
+    <meta name="description" content="Privacy policy for Retro Console on iPhone, iPad, Android TV, Apple TV, macOS, and the library server.">
     <title>Privacy Policy — Retro Console</title>
     <link rel="canonical" href="https://getretroconsole.com/en/privacy.html">
     <link rel="alternate" hreflang="zh-Hans" href="https://getretroconsole.com/privacy.html">
@@ -29,15 +29,16 @@
     <main class="policy section-shell">
       <p class="eyebrow"><span></span> Privacy Policy</p>
       <h1>Privacy Policy</h1>
-      <p class="effective">Effective September 2, 2026 · Updated: October 17, 2026</p>
-      <p>Retro Console is a local game-library and emulator app for Android TV, Apple TV, and macOS. It does not include advertising, tracking, analytics, or a developer-operated account service. The developer does not collect your personal data, library contents, play history, game files, artwork, save data, passwords, or access tokens.</p>
+      <p class="effective">Effective September 2, 2026 · Updated December 12, 2026</p>
+      <p>Retro Console is a local game-library and emulator app for iPhone, iPad, Android TV, Apple TV, and macOS. It does not include advertising, tracking, analytics, or a developer-operated account service. The developer does not collect your personal data, library contents, play history, game files, artwork, save data, passwords, or access tokens.</p>
 
       <h2>Data processed by the app</h2>
       <ul>
         <li>Library addresses, display preferences, lightweight indexes, and game progress are processed only on your device.</li>
         <li>Passwords and access tokens are stored in Android Keystore or Apple Keychain.</li>
-        <li>The app keeps its index, caches, saves, and temporary synchronization files in its private storage. The operating system may remove rebuildable caches. On macOS, the app can read a ROM folder you choose directly. Importing games into a local portable library, or explicitly setting or finding missing covers, writes that public content to the chosen folder.</li>
-        <li>If you configure an HTTP(S) or SMB library, the app connects only to the server address you provide.</li>
+        <li>The app keeps its index, caches, saves, and temporary synchronization files in its private storage. The operating system may remove rebuildable caches. Starting with version 1.6 of the iPhone and iPad app, imported games, saves, progress, and pending synchronization data use persistent storage. On macOS, the app can read a ROM folder you choose directly. Importing games into a local portable library, or explicitly setting or finding missing covers, writes that public content to the chosen folder.</li>
+        <li>If you configure an HTTP(S) or SMB library, the app connects directly to that server. If you choose RomM web pairing, the system browser opens that server’s authorization page and the app stores the authorization in Keychain.</li>
+        <li>If you enable PSP Ad-Hoc multiplayer, the relay you use receives the player nickname, virtual device address, game and room identifiers, and multiplayer data needed for the session. You can turn this feature off in Settings.</li>
         <li>Save synchronization is optional and available only for a compatible HTTP(S) library you configure. Save data travels directly between the client and that server. SMB libraries do not upload save data.</li>
       </ul>
       <p>The operator of a server you choose may process requests according to their own privacy practices. Retro Console Library does not send this data to a server operated by the app developer.</p>
