@@ -25,7 +25,7 @@
     </header>
     <main class="installation section-shell">
       <header class="installation-intro">
-        <p class="eyebrow">STEP BY STEP · LIBRARY SERVER 1.5.1</p>
+        <p class="eyebrow">STEP BY STEP · LIBRARY SERVER</p>
         <h1>Install your app.<br><em>Manage your game library.</em></h1>
         <p>Play and manage local ROMs directly with the Mac app, or keep a shared library on a computer or Synology NAS. Choose your setup below, then import games and connect your devices.</p>
         <p class="installation-secondary"><a href="https://github.com/dowellhz/emulator/issues">Contact support on GitHub</a>. Reports are public. Do not post passwords, pairing codes, library addresses or game files.</p>
@@ -114,13 +114,18 @@ docker compose ps</code></pre><p>The first build needs internet access to downlo
             </ol>
           </section>
           <section id="clients" class="installation-section">
-            <p class="eyebrow">IPHONE · ANDROID TV · APPLE TV · MACOS</p><h2>07 Connect a client to your library</h2>
-            <p>Install the iPhone or Apple TV app from the <a href="https://apps.apple.com/app/id6806745032" target="_blank" rel="noopener">App Store</a>. The iPhone app requires iOS 17.0 or later.</p>
+            <p class="eyebrow">IPHONE · IPAD · ANDROID TV · APPLE TV · MACOS</p><h2>07 Connect a client to your library</h2>
+            <p>Install the iPhone, iPad or Apple TV app from the <a href="https://apps.apple.com/app/id6806745032" target="_blank" rel="noopener">App Store</a>. The app requires iOS 17.0 or later on iPhone and iPadOS 17.0 or later on iPad.</p>
             <ol class="instruction-steps">
               <li><h3>Get the library’s root address</h3><p>Open the management page using the server’s <strong>local network address</strong> and click “Library address” at the top right. Clients use an address such as <code>http://your-server-LAN-IP:8282/library/</code>. This differs from the management page’s root address: keep the trailing <code>/library/</code>. You do not need to add <code>library.json</code>.</p></li>
               <li><h3>Enter the address and authentication in your client</h3><p>On Android TV, Apple TV, or macOS, open “Settings → NAS / Remote library” and enter the “Server address.” If the server has a token, select “Bearer Token” authentication and enter the same access token used by the management page. Do not enter your DSM username or password as the token.</p><p>If macOS says that a local ROM folder is in use and server sync is paused, switch back to remote library mode first.</p></li>
               <li><h3>Test and add the library</h3><p>Use “Test connection” to check the address and authentication, then “Add library” to sync it. For an existing source, use the test or sync actions under “Library sources.” Return to the game list, check that a game downloads, and try starting it. Game compatibility and the required BIOS files still need to be checked in actual use.</p></li>
             </ol>
+            <h3>Import a game on iPhone or iPad without a server</h3>
+            <p>In version 1.6, tap <strong>ROM</strong> in the game library and select your game in Files. If a BIOS is required, the app lists the missing files. Select the matching BIOS and tap <strong>Open game</strong> once it passes verification.</p>
+            <p>If you select a recognized BIOS for a different region, the app keeps it for other games and tells you what this game still needs. You can also tap <strong>BIOS</strong> in the library to import system files separately.</p>
+            <h3>Backing up PSP saves on Apple TV</h3>
+            <p>tvOS may clear local saves. In Apple TV 1.6, open Settings → NAS / Remote Library → Browser Import. Scan the QR code on a phone or computer on the same trusted network and choose PSP save backup and recovery. Download one Memory Stick slot or quick save at a time. Each encrypted backup can be up to 144 MiB. To restore, select the .fcpspbackup file on the same page. You need the original Apple TV with its original Keychain key. Existing saves are never overwritten. Backups exclude game images and save history.</p>
           </section>
           <section id="rom-formats" class="installation-section">
             <p class="eyebrow">HELP · ROM FORMATS</p><h2>08 Which ROMs can the server accept?</h2>

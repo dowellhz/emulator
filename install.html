@@ -25,7 +25,7 @@
     </header>
     <main class="installation section-shell">
       <header class="installation-intro">
-        <p class="eyebrow">STEP BY STEP · LIBRARY SERVER 1.5.1</p>
+        <p class="eyebrow">STEP BY STEP · LIBRARY SERVER</p>
         <h1>装好应用，<br><em>管理自己的游戏库。</em></h1>
         <p>Mac 应用可以直接管理本地 ROM 并游玩；也可以用电脑或群晖 NAS 存放共享资料库，让电视、Mac 或手机连接。先选适合自己的用法，再配置目录、导入游戏。</p>
         <p class="installation-secondary"><a href="https://github.com/dowellhz/emulator/issues">在 GitHub 联系技术支持</a>。反馈内容公开可见，请勿上传密码、配对码、资料库地址或游戏文件。</p>
@@ -114,13 +114,18 @@ docker compose ps</code></pre><p>首次构建需要联网获取基础镜像。�
             </ol>
           </section>
           <section id="clients" class="installation-section">
-            <p class="eyebrow">IPHONE · ANDROID TV · APPLE TV · MACOS</p><h2>07 连接客户端资料库</h2>
-            <p>iPhone 与 Apple TV 客户端可从 <a href="https://apps.apple.com/app/id6806745032" target="_blank" rel="noopener">App Store</a> 安装；iPhone 版要求 iOS 17.0 或更高版本。</p>
+            <p class="eyebrow">IPHONE · IPAD · ANDROID TV · APPLE TV · MACOS</p><h2>07 连接客户端资料库</h2>
+            <p>iPhone、iPad 与 Apple TV 客户端可从 <a href="https://apps.apple.com/app/id6806745032" target="_blank" rel="noopener">App Store</a> 安装。iPhone 和 iPad 需要 iOS 17.0 或 iPadOS 17.0 及以上版本。</p>
             <ol class="instruction-steps">
               <li><h3>取得资料库根地址</h3><p>通过服务器<strong>局域网地址</strong>打开管理网页，点击右上角「资料库地址」。客户端使用的地址形如 <code>http://服务器的局域网IP:8282/library/</code>。这与浏览器管理页的根地址不同，末尾要保留 <code>/library/</code>，无需手工追加 <code>library.json</code>。</p></li>
               <li><h3>在客户端填写地址与认证</h3><p>在 Android TV、Apple TV 或 macOS 客户端打开「设置 → NAS / 远程资料库」，填写「服务器地址」。服务器启用了 Token 时，认证方式选择「Bearer Token」，填入与管理网页相同的访问令牌。不要把 DSM 用户名密码填成 Token。</p><p>macOS 若提示正在使用本地 ROM 目录、服务器同步已暂停，先切回远程资料库模式再继续。</p></li>
               <li><h3>测试并添加资料库</h3><p>先使用「测试连接」检查地址和认证，再使用「添加资料库」完成同步。已添加的来源可在「资料库来源」中测试或同步。完成后回到游戏页，检查游戏能否下载，再实际启动一局；个别内核的兼容性与 BIOS 是否齐全仍需以实际游戏表现为准。</p></li>
             </ol>
+            <h3>在 iPhone 或 iPad 上直接导入游戏</h3>
+            <p>使用 1.6 版时，无需连接服务器。在游戏库点右上角的 <strong>ROM</strong>，从“文件”中选择游戏。游戏需要 BIOS 时，应用会列出缺少的文件。按提示选择对应的 BIOS，验证通过后点<strong>打开游戏</strong>。</p>
+            <p>如果选中了其他地区的有效 BIOS，应用会保留它供其他游戏使用，并继续提示当前游戏还缺什么。也可以点游戏库右上角的 <strong>BIOS</strong> 单独导入系统文件。</p>
+            <h3>Apple TV 的 PSP 存档备份</h3>
+            <p>tvOS 可能清理本地存档。在 Apple TV 1.6 的「设置 → NAS / 远程资料库 → 浏览器导入」打开配对页，在同一可信局域网的手机或电脑上扫描二维码，进入「PSP 存档备份与恢复」。逐个下载记忆棒存档或即时存档，每份加密备份最多 144 MiB。要恢复时，在同一入口选择 .fcpspbackup 文件。恢复需要原机及其钥匙串中的原密钥，无法换机，也不会覆盖已有同名存档。此操作不含游戏镜像或存档历史。</p>
           </section>
           <section id="rom-formats" class="installation-section">
             <p class="eyebrow">HELP · ROM FORMATS</p><h2>08 服务器支持哪些 ROM？</h2>
