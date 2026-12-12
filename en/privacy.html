@@ -38,8 +38,10 @@
         <li>Passwords and access tokens are stored in Android Keystore or Apple Keychain.</li>
         <li>The app keeps its index, caches, saves, and temporary synchronization files in its private storage. The operating system may remove rebuildable caches. Starting with version 1.6 of the iPhone and iPad app, imported games, saves, progress, and pending synchronization data use persistent storage. On macOS, the app can read a ROM folder you choose directly. Importing games into a local portable library, or explicitly setting or finding missing covers, writes that public content to the chosen folder.</li>
         <li>If you configure an HTTP(S) or SMB library, the app connects directly to that server. If you choose RomM web pairing, the system browser opens that server’s authorization page and the app stores the authorization in Keychain.</li>
+        <li>When you pair a phone as a controller, the phone browser sends pairing data, button presses and stick positions to your Apple TV over the local network. Share the QR code only with people you trust.</li>
         <li>If you enable PSP Ad-Hoc multiplayer, the relay you use receives the player nickname, virtual device address, game and room identifiers, and multiplayer data needed for the session. You can turn this feature off in Settings.</li>
         <li>Save synchronization is optional and available only for a compatible HTTP(S) library you configure. Save data travels directly between the client and that server. SMB libraries do not upload save data.</li>
+        <li>PSP saves do not sync to the server. On Apple TV, tvOS may clear local saves, save history and the PSP Memory Stick from the cache.</li>
       </ul>
       <p>The operator of a server you choose may process requests according to their own privacy practices. Retro Console Library does not send this data to a server operated by the app developer.</p>
 
@@ -48,13 +50,14 @@
       <p>The app does not sell or share personal data with the developer or advertising companies, does not track you across apps or websites, and does not use data for targeted advertising.</p>
 
       <h2>Retention and deletion</h2>
-      <p>You control the data stored by the app. In “Settings → Storage &amp; Cache,” choose “Clear All Games” to remove games, caches, save data, library addresses, and saved authentication information. On macOS, moving the app to Trash does not automatically delete its private data or your chosen ROM folder. Manage and delete public ROM folders and data on your NAS or HTTP(S) server separately, at those locations.</p>
+      <p>You control the data stored by the app. In Settings, choose “Restore to initial state” under Storage on iPhone or iPad, or “Restore” under Storage &amp; Cache on Apple TV to remove games, caches, save data, library addresses, and saved authentication information. On macOS, moving the app to Trash does not automatically delete its private data or your chosen ROM folder. Manage and delete public ROM folders and data on your NAS or HTTP(S) server separately, at those locations.</p>
 
       <h2>Children</h2>
       <p>The app does not knowingly collect personal information from children or any other users.</p>
 
       <h2>Changes</h2>
       <p>Material changes will be reflected in this document and in the in-app privacy-policy page.</p>
+      <p><a href="https://github.com/dowellhz/emulator/issues">Contact support on GitHub</a>. Reports are public. Do not post passwords, pairing codes, library addresses or game files.</p>
     </main>
 
     <footer class="site-footer section-shell">
