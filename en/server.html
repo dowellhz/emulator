@@ -39,8 +39,8 @@
           <h1>One place for your games.<br><em>More places to play.</em></h1>
           <p>Keep your games, cover art, collections, and saves together on your own computer or NAS. Connect Retro Console on iPhone, Android TV, Apple TV, or Mac to browse your shared library and choose what to play.</p>
           <div class="server-download-options">
-            <a class="server-download-card featured" href="../downloads/FCEmulatorLibrary-Docker-1.6.1.zip" download>
-              <span>Computers · Recommended</span><strong>Docker Compose</strong><small>v1.6.1 · Windows · macOS · Linux</small><b>Download ZIP <i>↓</i></b>
+            <a class="server-download-card featured" href="../downloads/FCEmulatorLibrary-Docker-1.6.2.zip" download>
+              <span>Computers · Recommended</span><strong>Docker Compose</strong><small>v1.6.2 · Windows · macOS · Linux</small><b>Download ZIP <i>↓</i></b>
             </a>
             <a class="server-download-card" href="../downloads/FCEmulatorLibrary-1.6.2.spk" download>
               <span>Synology NAS</span><strong>DSM 7 package</strong><small>v1.6.2 · noarch · Node.js 18+</small><b>Download SPK <i>↓</i></b>
@@ -72,7 +72,7 @@
           <li class="reveal"><span>01</span><div><h3>Install Docker</h3><p>Install Docker Desktop on Windows or macOS, or Docker Engine with the Compose plugin on Linux.</p></div></li>
           <li class="reveal"><span>02</span><div><h3>Extract the ZIP and choose a library</h3><p>Download and extract the ZIP, then create a <code>library</code> folder inside it. To use an existing library, follow the README and set its path in <code>.env</code>.</p></div></li>
           <li class="reveal"><span>03</span><div><h3>Start the server</h3><p>Open a terminal in the extracted folder and run <code>docker compose up -d --build</code>. Then open <code>http://127.0.0.1:8282/</code> in your browser.</p></div></li>
-          <li class="reveal"><span>04</span><div><h3>Allow access from your TV</h3><p>Set a management token first, then change <code>FC_LIBRARY_BIND_IP</code> to your computer’s local network IP. Do not forward the port to the internet.</p></div></li>
+          <li class="reveal"><span>04</span><div><h3>Allow access from your TV</h3><p>Set a management token first, then change <code>FC_LIBRARY_BIND_IP</code> to your computer’s local network IP. Do not forward the port to the internet. For PSP Ad-Hoc, allow TCP port 27312 on your LAN only.</p></div></li>
         </ol>
       </section>
 

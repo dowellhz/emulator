@@ -39,8 +39,8 @@
           <h1>游戏放在一起，<br><em>在哪儿都好找。</em></h1>
           <p>把游戏、封面、合集和存档整理在自己的电脑或 NAS 上。iPhone、Android TV、Apple TV 与 Mac 连接同一个资料库，打开喜欢的游戏，开始下一局。</p>
           <div class="server-download-options">
-            <a class="server-download-card featured" href="downloads/FCEmulatorLibrary-Docker-1.6.1.zip" download>
-              <span>普通电脑 · 推荐</span><strong>Docker Compose</strong><small>v1.6.1 · Windows · macOS · Linux</small><b>下载 ZIP <i>↓</i></b>
+            <a class="server-download-card featured" href="downloads/FCEmulatorLibrary-Docker-1.6.2.zip" download>
+              <span>普通电脑 · 推荐</span><strong>Docker Compose</strong><small>v1.6.2 · Windows · macOS · Linux</small><b>下载 ZIP <i>↓</i></b>
             </a>
             <a class="server-download-card" href="downloads/FCEmulatorLibrary-1.6.2.spk" download>
               <span>群晖 NAS</span><strong>DSM 7 安装包</strong><small>v1.6.2 · noarch · Node.js 18+</small><b>下载 SPK <i>↓</i></b>
@@ -72,7 +72,7 @@
           <li class="reveal"><span>01</span><div><h3>安装 Docker</h3><p>Windows 与 macOS 安装 Docker Desktop；Linux 安装 Docker Engine 与 Compose 插件。</p></div></li>
           <li class="reveal"><span>02</span><div><h3>解压并选择资料库</h3><p>下载并解压 ZIP，创建其中的 <code>library</code> 文件夹；也可按 README 把现有资料库路径写入 <code>.env</code>。</p></div></li>
           <li class="reveal"><span>03</span><div><h3>启动服务</h3><p>在解压目录运行 <code>docker compose up -d --build</code>，再打开 <code>http://127.0.0.1:8282/</code>。</p></div></li>
-          <li class="reveal"><span>04</span><div><h3>安全开放给电视客户端</h3><p>先启用管理 Token，再将 <code>FC_LIBRARY_BIND_IP</code> 改为电脑的局域网 IP；不要进行公网端口转发。</p></div></li>
+          <li class="reveal"><span>04</span><div><h3>安全开放给电视客户端</h3><p>先启用管理 Token，再将 <code>FC_LIBRARY_BIND_IP</code> 改为电脑的局域网 IP；不要进行公网端口转发。 PSP 联机使用 TCP 27312 端口，仅限局域网。</p></div></li>
         </ol>
       </section>
 
