@@ -104,9 +104,19 @@ Falling.png
 - `bytes` 必须等于文件的实际字节数。
 - `sha256` 必须等于文件内容的 SHA-256，并使用 64 位小写十六进制字符。
 - NES ROM 使用 `.nes`；封面推荐 `.png`，也支持 `.jpg`、`.jpeg` 和 `.webp`。
-- 单个 ROM 最大 512 MiB（PlayStation 光盘包 `.fcps1`、Mega CD 光盘包 `.fcmcd`、PC Engine CD 光盘包 `.fcpcecd`、Sega Saturn 光盘包 `.fcsat` 每张盘最大 1 GiB、整包最大 4 GiB；PSP UMD 镜像 `.iso`/`.cso` 最大 4 GiB），单张封面最大 32 MiB，资料库最多 5000 个游戏。
+- 单个 ROM 最大 512 MiB（PlayStation 光盘包 `.fcps1`、Mega CD 光盘包 `.fcmcd`、PC Engine CD 光盘包 `.fcpcecd`、Sega Saturn 光盘包 `.fcsat` 每张盘最大 1 GiB、整包最大 4 GiB；PSP UMD 镜像 `.iso`/`.cso` 和 Nintendo 3DS 镜像最大 4 GiB），单张封面最大 32 MiB，资料库最多 5000 个游戏。
 
 Nintendo DS 使用 v2 清单，`system` 为 `nintendods`。单个 ROM 保留为原始 `.nds`，大小为 512 字节到 512 MiB，包含可直接启动的两段 NTR 程序。可上传原始 .nds 或仅含一个 .nds 镜像的 ZIP，入库后保留原始镜像字节，并把 ZIP 作为源文件保存。硬件声明使用 `nintendo-ds` 模型、`nds-cartridge` 板型和端口 0 的 `nds-built-in`，固件和持久化数组为空。卡带电池数据和即时存档留在客户端各自的私有目录。
+
+Nintendo 3DS 使用 v2 清单，`system` 为 `nintendo3ds`。ROM 保留原始 `.3ds`、`.cci`、`.cxi`、`.3dsx` 或 `.cia` 镜像。硬件声明使用 `nintendo-3ds` 模型、`3ds-` 开头的板型和端口 0 的 `3ds-built-in`，固件和持久化数组为空。
+
+Nintendo 3DS 的 v2 清单可以在顶层添加 `threeDSUpdate`，使用与 `rom` 相同的 `{path, bytes, sha256}` 文件描述。路径相对于同一个游戏包，须与基础 ROM 不同。更新包使用 `.cia` 或 `.cxi`，大小在 1 字节至 4 GiB，基础游戏须为零售应用镜像。`.3dsx` 不使用这个字段。服务端核对公开标题 ID，客户端在装载时验证完整配对。更换更新包会切换即时存档，标题 SaveData 继续使用基础游戏的身份。
+
+网页管理器可在基础游戏的编辑器里上传、替换或卸下更新。发布按内容摘要命名更新文件，切换清单引用并更新索引的游戏时间。之前发布的文件保留，仍可供已读到旧清单的客户端完成下载。
+
+同一份 v2 清单也可在顶层添加 `threeDSDLC`。它是 1–256 项 `{titleID, path, bytes, sha256}` 的数组。每项使用独立的 `.cia` 文件，大小在 1 字节至 4 GiB，标题 ID 为 `0004008c` 加 8 位小写十六进制。标题 ID 和路径在数组内唯一。路径相对于同一游戏包，不能与基础 ROM 或更新路径相同。基础游戏须为零售应用镜像。没有 DLC 时省略字段。
+
+网页管理器按 CIA 的 TMD 标题 ID 添加或替换一项，也可卸下指定 DLC。服务端核对清单和基础游戏的公开标题 ID。客户端启动时再核对实际打开的 CIA。即时存档绑定整个 DLC 集合，清单项顺序无关，普通游戏存档仍使用基础游戏身份。
 
 macOS 可使用以下命令生成完整性字段：
 
