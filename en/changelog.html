@@ -23,13 +23,33 @@
 <p class="eyebrow">RELEASE NOTES</p>
 <h1>What’s new.</h1>
 <p>Changes documented for the public downloads. System availability depends on the version on each platform.</p>
+<h2 id="server-1-6-3">Library server 1.6.3 for Synology and Docker</h2>
+<ul>
+<li>Upload Nintendo 3DS games in <code>.3ds</code>, <code>.cci</code>, <code>.cxi</code>, <code>.3dsx</code>, and <code>.cia</code> formats.</li>
+<li>Attach updates and DLC to the corresponding 3DS base game in its editor. The server checks that the title IDs match.</li>
+</ul>
+<p><a href="server.html">Download the latest library server →</a></p>
+<h2 id="server-1-6-2">Library server 1.6.2 for Synology and Docker</h2>
+<ul>
+<li>Added a PSP Ad-Hoc relay for local network play. PSP clients with Ad-Hoc support can connect to the library host over TCP port <code>27312</code> by default.</li>
+<li>The Docker bundle maps the relay port. Follow the installation guide to bind the service to a LAN address before connecting from another device.</li>
+</ul>
+<h2 id="server-1-6-1">Library server 1.6.1 for Synology and Docker</h2>
+<ul>
+<li>Group multiple PSP discs into a single game entry.</li>
+<li>Improved automatic save-type detection in the Nintendo DS browser preview.</li>
+</ul>
+<h2 id="server-1-6-0">Library server 1.6.0 for Synology and Docker</h2>
+<ul>
+<li>Updated browser previews with WebGL 2 acceleration for supported games, WebAssembly SIMD where available, and AudioWorklet audio.</li>
+<li>Moved emulator work off the main browser thread to keep the page responsive. Added Brotli compression to reduce preview download sizes.</li>
+</ul>
 <h2>Library server 1.5.1 for Synology and Docker</h2>
 <ul>
 <li>Play supported games in the browser with fullscreen mode, keyboard and gamepad input, and clickable on-screen controls.</li>
 <li>The redesigned import section groups ROM uploads, folder selection, and multi-disc setup. Edit and Play appear side by side on game cards.</li>
 <li>Some games require your own BIOS or arcade parent ROM. Browser play for Nintendo 64 and PSP is currently unavailable.</li>
 </ul>
-<p><a href="server.html">Get the latest server →</a></p>
 <p>Previous release 1.5.1 · <a href="../downloads/FCEmulatorLibrary-1.5.1-44b7225f.spk" download>Synology SPK</a> · <a href="../downloads/FCEmulatorLibrary-Docker-1.5.1-047d4b93.zip" download>Docker ZIP</a></p>
 <h2>Android TV 1.5</h2>
 <ul>
