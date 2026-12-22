@@ -1,7 +1,7 @@
 {
   "authoredOnly": true,
   "productPreparationInvoked": false,
-  "priorIndependentGoldenManifest": "FCEmulatorLibraryServer/test/fixtures/ps1-chd-fixtures.json",
+  "priorIndependentGoldenManifest": "server/test/fixtures/ps1-chd-fixtures.json",
   "cases": [
     {
       "name": "single-cue",

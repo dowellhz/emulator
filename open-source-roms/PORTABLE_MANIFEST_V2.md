@@ -91,7 +91,7 @@ v1 清单保持可读，但不得带 `hardware`。v2 清单必须带 `hardware`�
 `mega-drive-6-button`、`snes-standard`、`snes-super-scope`、`sms-control-pad`、
 `game-gear-built-in`、`game-boy-built-in`、`gba-built-in`、`ps1-digital-pad`、`ps1-dualshock-analog`、`pce-pad`、`saturn-pad` 或 `psp-controls`（Mega CD 用 `mega-drive-3-button`）。端口号在 0–7 内且不可重复。
 
-持久化 `kind` 与 `FCEngineC` ABI v2 一一对应：`nes-battery`、`fds-side`、
+持久化 `kind` 与 `EngineC` ABI v2 一一对应：`nes-battery`、`fds-side`、
 `neogeo-backup-ram`、`neogeo-memory-card`、`cps1-eeprom`、`mega-drive-sram`、
 `mega-drive-eeprom`、`pgm-nvram`、`snes-sram`、`snes-rtc`、`sega8-cartridge-ram`、
 `game-boy-ram`、`game-boy-rtc`、`gba-backup`、`gba-rtc`、`ps1-memory-card`、`mega-cd-backup-ram`、
@@ -139,7 +139,7 @@ ROM 头 0x3E 地区码只接受 ares `625df945` `mia/medium/nintendo-64.cpp` 与
 卡带 RTC（Joybus channel 4，如《动物森林》NAF）以 `cartridge.features: ["rtc"]` 声明，事实来自
 服务端卡带表（ares 表的 `rtc` 标记），不按标题或文件名猜测。RTC 不是持久化区域，不产生
 `persistence` 条目：与 Mupen64Plus-Next `device/cart/af_rtc.c`（时钟跟随宿主时间）一致，客户端
-在冷启动、机器运行前把宿主本地时间作为 RTC 显式载入核心（`fc_n64_machine_load_rtc`），核心之后
+在冷启动、机器运行前把宿主本地时间作为 RTC 显式载入核心（`emu_n64_machine_load_rtc`），核心之后
 只随模拟时钟推进；游戏内写入的时间不跨会话保存。从即时存档恢复时沿用存档内的 RTC 状态。
 这次扩展不改 `schemaVersion`：此前的客户端要求 `features` 为空，会安全拒绝带 `rtc` 的清单（无法
 运行 RTC 卡带的客户端不会静默缺 RTC 启动），因此它不是“旧客户端可继续接受”的向后兼容扩展，
@@ -185,7 +185,7 @@ S-3511A 时钟的卡带（游戏编号 `$00ac` 前三个字符为 `AXV`、`AXP`�
 （CRC32 `81977335`、SHA-1 `300c20df6731a33952ded8c436f7f186d25d3492`、SHA-256
 `fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570`）。客户端按 SHA-256 保存到 App
 私有容器，不从 ROM 公共目录搜索。`bios.gba` 可以没有：客户端这时用本项目自研的 16 KiB 系统 ROM
-（`FCEmulatorMac/Tools/GBABIOS`），与原版逐调用对照一致，游戏照常启动。即时存档记下运行时的系统 ROM，
+（`tools/gba/bios`），与原版逐调用对照一致，游戏照常启动。即时存档记下运行时的系统 ROM，
 换了另一份 ROM 不能继续（可能停在 BIOS 调用中途），客户端从头启动、卡带存档不受影响。
 公开 SPK/Docker 包不得含 `gba_bios.bin`。
 
@@ -245,14 +245,14 @@ Sega Saturn（2026-11-06 加入）：ROM 是光盘的 `.fcsat` 包（`SATURN_DIS
 区域码（日本 1、北美 4、欧洲 12，第 3 位为 PAL），`bios` 是 BIOS 槽（日本 `japan`，北美与欧洲 `overseas`），两者都由 `region`
 唯一决定；`cart` 是卡带槽里插的卡带：`none`、`extram-1m`（1 MiB 扩展 RAM）、`extram-4m`（4 MiB 扩展 RAM）或 `backup`
 （512 KiB 备份记忆卡带），由共享识别库按光盘产品号（系统 ID 0x20–0x29，去两端空白后整串精确比较，区分大小写）查卡带表决定
-（`FCROMIdentifyDisc.c` `SATURN_CART_ROWS`，取自 Ymir `0d7f58b9` `game_db.cpp`）。需要 ROM 卡带的光盘（拳皇 95、奥特曼）不能入库。
+（`ROMIdentifyDisc.c` `SATURN_CART_ROWS`，取自 Ymir `0d7f58b9` `game_db.cpp`）。需要 ROM 卡带的光盘（拳皇 95、奥特曼）不能入库。
 完整审计会核对 `cart` 与光盘所需的一致。`emulation.saturnDisc` 记录系统 ID（厂商、产品号、版本、发售日、设备信息、地区符号、外设、安全码是否为零售版），
 客户端可忽略。完整审计会重新读包核对地区。
 
 BIOS 按槽放在资料库根目录：`saturn-bios-japan.bin`、`saturn-bios-overseas.bin`（512 KiB，原样 dump），`library.json` 的
 `bios.saturn` 与 `bios.megaCD` 同形（键为 `japan`/`overseas`）。只接受 MAME（`85388fbf`）`sega/sat_console.cpp` 的 saturnjp
 （v1.00、v1.003、v1.01）、saturn/saturneu（海外 v1.00a、v1.01a）、vsaturn、hisaturn（v1.01、v1.02）共 8 个映像（按 SHA-1；
-`lib/saturn.js` 的 `SATURN_BIOSES`，即 `FCROMIdentifyBIOS.c`）；同一槽的新上传覆盖旧的。公开 SPK/Docker 包不得含土星 BIOS 或 `.fcsat`。
+`lib/saturn.js` 的 `SATURN_BIOSES`，即 `ROMIdentifyBIOS.c`）；同一槽的新上传覆盖旧的。公开 SPK/Docker 包不得含土星 BIOS 或 `.fcsat`。
 
 PSP（2026-11-15 加入）：ROM 是 UMD 镜像本身，原样发布、客户端原地读取：`.iso`（ISO 9660，2048 字节逻辑块，单卷）或
 `.cso`（CISO v0/v1，每块 raw deflate，索引最高位表示未压缩块）。清单只能是 v2。型号 `psp`；板卡固定 `psp-umd-disc`、无 feature；
@@ -264,7 +264,7 @@ PSP（2026-11-15 加入）：ROM 是 UMD 镜像本身，原样发布、客户端
 记录 DISC_ID、TITLE、DISC_VERSION、PSP_SYSTEM_VER、CATEGORY、容器、镜像与 EBOOT 大小，客户端可忽略。ZSO/DAX/CHD 压缩的
 PSP 镜像与 PBP 不收。公开 SPK/Docker 包不得含 PSP 镜像。
 
-PSP 多碟游戏（2026-12-07 加入，`FCEmulatorMac/PSP_MULTIDISC_DESIGN_20261206.md`）：`emulation.pspDisc` 另记 PARAM.SFO 的
+PSP 多碟游戏（2026-12-07 加入，`docs/systems/psp/PSP_MULTIDISC_DESIGN_20261206.md`）：`emulation.pspDisc` 另记 PARAM.SFO 的
 int32 字段 `discNumber`/`discTotal`（DISC_NUMBER/DISC_TOTAL，格式 0x0404；SFO 没有时不写）。服务端只按 PARAM.SFO 自动归组
 （`lib/service/psp-disc-consolidation.js`）：`discTotal`=N（2–8）、盘号正好 1..N 各一张、CATEGORY/DISC_VERSION/PSP_SYSTEM_VER/REGION
 相同、DISC_ID 前缀相同且编号随盘号连续、TITLE 去掉末尾盘号标记后相同，全部满足才合并；任何冲突整组跳过，`discTotal`=1 的合盘版
@@ -278,14 +278,14 @@ int32 字段 `discNumber`/`discTotal`（DISC_NUMBER/DISC_TOTAL，格式 0x0404�
 
 PC Engine / TurboGrafx-16 HuCard（2026-10-08 加入）：ROM 是 `.pce`（可带 512 字节拷贝机头），清单只能是 v2。`region` 与 `model`
 成对：日版卡 `japan` + `pc-engine`，美版卡 `usa` + `turbografx-16`。卡属于哪台主机按存储镜像（去掉拷贝机头、不做按位倒序）
-的 SHA-1 判定：在 MAME 软件表 `hash/tg16.xml`（85388fbf，98 张，CC0-1.0；共享识别库 `FCROMIdentifyC` 的 `FCROMIdentifyPCEngineTG16.inc`）里的是美版卡，其余都是日版卡。
+的 SHA-1 判定：在 MAME 软件表 `hash/tg16.xml`（85388fbf，98 张，CC0-1.0；共享识别库 `ROMIdentifyC` 的 `ROMIdentifyPCEngineTG16.inc`）里的是美版卡，其余都是日版卡。
 镜像是否按位倒序（$1FFF 处复位向量的页字节小于 $E0 时载入前倒回来）只是存储方式，不代表地区：No-Intro 的美版卡没有倒序，
 日版的 Xserd、Cyber Dodge 反而是倒序的。美版卡插在 PC Engine（手柄口 bit 6 读出 1）上会锁死，所以地区不能猜。
 1.0.0-0081 按倒序判地区，写出的清单由服务器启动时按上述规则就地改正（`reconcileCanonicalPCEHardware`）。板卡为
 `pce-hucard`、`pce-sf2`（2.5 MiB 的 Street Fighter II' 换页）或 `pce-populous`（$1F26 处 `POPULOUS`，卡带 32 KiB RAM），无 feature；
 端口 0 一个 `pce-pad`；持久化固定为 slot 0、2048 字节的 `pce-backup-ram`（CD 单元 / 天之声 Bank / Backup Booster 的 BRAM，
 HuCard 游戏存档用它）；不声明固件。CD System Card（$3FFB6 处 `PC Engine CD-ROM SYSTEM`）是 BIOS，不按游戏收。
-规则与 FCPCECoreC 的载入一致（MAME `bus/pce/pce_slot.cpp`），完整审计会重读 ROM 核对地区与板卡。
+规则与 PCECoreC 的载入一致（MAME `bus/pce/pce_slot.cpp`），完整审计会重读 ROM 核对地区与板卡。
 
 固件 `role` 只能是 `system-firmware` 或 `coprocessor-firmware`；同一 `(role, slot)` 不可
 重复。CPS2 key 仍严格使用既有的单游戏 `emulation.cps2Key` 链路，不能伪装成通用固件，客户端
@@ -308,7 +308,7 @@ slot 1、16 字节 `snes-rtc` 表示时钟状态。DSP-1/2/3/4、Cx4、ST010/011
 每条轨迹必须引用 `.json` 文件，固定 `hardResetSeed`、`rtcEpoch`、严格递增的检查帧，以及至少
 一个参考实现。`revision` 必须是完整 40 或 64 位源码 commit，`binarySHA256` 必须是小写
 SHA-256。`master`、版本昵称和 `unknown` 不可作为 golden。轨迹文件使用
-`FCEmulatorMac/Tools/FCReferenceRunner/README.md` 定义的逐帧输入合同，运行报告不进入清单。
+`tools/reference-runner/app/README.md` 定义的逐帧输入合同，运行报告不进入清单。
 
 路径遵循 v1 的边界：相对于游戏自己的 `manifest.json`，不能是绝对路径，不能含空、`.` 或
 `..` 段，也不能使用反斜线。公共资料库仍只发布有明确再分发许可的内容；商业 ROM/BIOS 与私有测试内容只可留在

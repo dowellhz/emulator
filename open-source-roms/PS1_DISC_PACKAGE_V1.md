@@ -1,7 +1,7 @@
 # PlayStation 光盘包 `FCPS1PK1`（`.fcps1`）
 
 一张 PS1 光盘在资料库里是**一个文件**：CUE 表和它引用的全部 BIN 依次存进同一个包，客户端整体下载、
-按游戏 SHA-256 缓存，核心直接按包内偏移读扇区（`FCPS1Disc.c`）。这沿用资料库"一个游戏一个文件"的
+按游戏 SHA-256 缓存，核心直接按包内偏移读扇区（`PS1Disc.c`）。这沿用资料库"一个游戏一个文件"的
 清单、续传和校验链路，与 CPS3 的 `.fcc3`、Neo Geo 合并 set 同一思路。所有整数为小端。
 
 | 偏移 | 类型 | 内容 |
@@ -20,7 +20,7 @@
 `FILE "名字" BINARY|MOTOROLA` 只能引用表里的名字，不能指向包外。轨道格式支持 `AUDIO`、`MODE1/2352`、
 `MODE2/2352`，以及 `INDEX 00/01`、`PREGAP`、`POSTGAP`、`FLAGS`。
 
-**规范形式**（服务器和 `FCEmulatorMac/Scripts/ps1-pack-disc.py` 都按此打包，同一份 dump 总是得到同一
+**规范形式**（服务器和 `tools/scripts/ps1-pack-disc.py` 都按此打包，同一份 dump 总是得到同一
 个包、同一个 SHA-256）：文件按 CUE 中 `FILE` 出现的先后命名为 `01.bin`、`02.bin`…；CUE 文本把这些
 `FILE` 行改写成 `FILE "NN.bin" BINARY`（或 `MOTOROLA`），换行统一为 LF，去掉行尾空白和末尾空行、文件以一个
 LF 结尾，其余行（含 REM）原样保留；数据紧接 CUE 文本、按文件表顺序连续存放。

@@ -19,7 +19,7 @@
   （拳皇 95 MK-81088/T-3101G、奥特曼 T-13308G）拒收（`DISC_SATURN_ROM_CART`）。多碟包里各盘需要的卡带不同也拒收
   （`DISC_MIXED_CARTS`）；不在表里的盘不影响别的盘的卡带。
 - 安全码（0x100–0xDFF）按 Mednafen 的 SHA-256 比对，结果只记录（`securityCode`），不作为拒收条件；BIOS 启动时自己检查。
-- 打包：`FCEmulatorMac/Scripts/ps1-pack-disc.py --saturn GAME.cue … OUT.fcsat`；与服务器的打包结果逐字节相同。
+- 打包：`tools/scripts/ps1-pack-disc.py --saturn GAME.cue … OUT.fcsat`；与服务器的打包结果逐字节相同。
 
 包里不放 BIOS、备份 RAM、卡带内容或存档。启动需要按地区选的 BIOS：日版光盘用日版 BIOS（SMPC 区域码 1），北美与欧洲光盘用海外版
 BIOS（区域码 4 与 0xC，后者 PAL）。
