@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "version": "1.6.14",
+  "releasedAt": "2026-12-23",
+  "notes": {
+    "zh-CN": [
+      "可以检查新版本：服务器默认每天查看一次官网，发现新版时在管理页提示，并给出更新内容和下载链接。不会自动下载或安装，可在设置中关闭。",
+      "群晖套件中心里的开发者和支持链接，改为官网和公开的问题反馈页。"
+    ],
+    "en": [
+      "The server can now check for new versions. By default it looks at the website once a day; when there is one, the management page shows what changed and a download link. Nothing is downloaded or installed automatically, and you can turn the check off in Settings.",
+      "The developer and support links in Synology Package Center now open the website and the public issue tracker."
+    ]
+  },
+  "downloads": {
+    "synology": {
+      "path": "downloads/FCEmulatorLibrary-1.6.14.spk",
+      "sha256": "b523a767c7c1aa3c01df56903118ba8e9fd89eb8b4e531660947ddca2a53f693"
+    },
+    "docker": {
+      "path": "downloads/FCEmulatorLibrary-Docker-1.6.14.zip",
+      "sha256": "ac8acf1e4e6f9eb616e1bb2bbbe1bce42ea2fed2901d5c8b8b22fecaf498f425"
+    }
+  }
+}
