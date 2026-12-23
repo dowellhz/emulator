@@ -1,25 +1,29 @@
 {
   "schemaVersion": 1,
-  "version": "1.6.14",
+  "version": "1.6.15",
   "releasedAt": "2026-12-23",
   "notes": {
     "zh-CN": [
-      "可以检查新版本：服务器默认每天查看一次官网，发现新版时在管理页提示，并给出更新内容和下载链接。不会自动下载或安装，可在设置中关闭。",
-      "群晖套件中心里的开发者和支持链接，改为官网和公开的问题反馈页。"
+      "修复：上传过 3DS 系统文件后，1.6 版 App 无法同步资料库，看不到服务器上的游戏。升级服务器后，在 App 里刷新资料库即可，不用重新添加。",
+      "修复：上传过 PSP 字体后，Android 版 App 无法同步资料库。",
+      "网页试玩：WonderSwan 大容量存档的后半部分不再覆盖前半部分，以前的存档可以继续用。",
+      "更新 WonderSwan、Neo Geo Pocket、Nintendo DS 和 Nintendo 3DS 的网页试玩。"
     ],
     "en": [
-      "The server can now check for new versions. By default it looks at the website once a day; when there is one, the management page shows what changed and a download link. Nothing is downloaded or installed automatically, and you can turn the check off in Settings.",
-      "The developer and support links in Synology Package Center now open the website and the public issue tracker."
+      "Fixed: after 3DS system files were uploaded, version 1.6 of the apps could not sync the library, so none of the server’s games appeared. Update the server, then refresh the library in the app; you don’t need to add it again.",
+      "Fixed: after PSP fonts were uploaded, the Android app could not sync the library.",
+      "Browser play: large WonderSwan saves no longer overwrite themselves. Existing saves still work.",
+      "Updated browser play for WonderSwan, Neo Geo Pocket, Nintendo DS, and Nintendo 3DS."
     ]
   },
   "downloads": {
     "synology": {
-      "path": "downloads/FCEmulatorLibrary-1.6.14.spk",
-      "sha256": "b523a767c7c1aa3c01df56903118ba8e9fd89eb8b4e531660947ddca2a53f693"
+      "path": "downloads/FCEmulatorLibrary-1.6.15.spk",
+      "sha256": "8c9d745005e189284e551f1c2dab2bebbb94116eb6d647be391840e999b77857"
     },
     "docker": {
-      "path": "downloads/FCEmulatorLibrary-Docker-1.6.14.zip",
-      "sha256": "ac8acf1e4e6f9eb616e1bb2bbbe1bce42ea2fed2901d5c8b8b22fecaf498f425"
+      "path": "downloads/FCEmulatorLibrary-Docker-1.6.15.zip",
+      "sha256": "f025c721410f36721531e4210ca8468cf4a215f9edc0d03ac2f8abeb166701a2"
     }
   }
 }
