@@ -23,6 +23,43 @@
 <p class="eyebrow">RELEASE NOTES</p>
 <h1>每一次更新。</h1>
 <p>这里记录公开下载版已列出的更新。不同客户端的系统范围，以各自版本为准。</p>
+<h2 id="server-1-7-0">资料库服务器 1.7.0（群晖与 Docker）</h2>
+<ul>
+<li>没有上传 BIOS 时，网页试玩改用内置 BIOS。</li>
+<li>PlayChoice-10、Neo Geo、ST-V、Konami GX、Sony ZN、Namco System 2 / System 11、NMK16、Atari System 1 和 Kaneko Super Nova 游戏，没有主板 BIOS 也能导入；这样导入的游戏需要 1.7 版 App。</li>
+<li>Nintendo DS 存档上限提高到 64 MiB。</li>
+<li>可上传 DSiWare，并可在网页试玩；旧版 App 看不到这些游戏，但不影响同步。</li>
+<li>大型资料库更新后，管理页面打开更快。</li>
+<li>修复：多碟游戏一张张上传时，能认出总碟数的会等整套传完再合成一个游戏；认不出的，请连续上传。</li>
+<li>修复：从旧版升级到 1.6.15 后，以前在浏览器里试玩过 3DS 的，3DS 试玩可能打不开。升级后会自动恢复，不用清除浏览器缓存。</li>
+<li>修复：游戏刚上传后，封面或网页试玩可能打不开。</li>
+<li>修复：网页试玩 3DS 时，部分场景雾的颜色有细微偏差。</li>
+</ul>
+<p><a href="server.html">下载最新版资料库服务器 →</a></p>
+<h2 id="appletv-1-7">Apple TV 1.7</h2>
+<ul>
+<li>新增 Nintendo DS 和 Nintendo 3DS，渲染分辨率最高 4 倍，默认 2 倍。暂停菜单里可选上屏、下屏或全部屏幕。</li>
+<li>支持 DSiWare；仍加密的游戏需要自己主机的 BIOS。</li>
+<li>PlayStation、世嘉土星、Mega CD、32X、PC Engine CD、FDS 磁碟机、Neo Geo、Neo Geo Pocket、Atari 5200 和 7800 已内置自己编写的 BIOS。已上传的完整官方 BIOS 仍会优先使用。</li>
+<li>首页把最近玩过的游戏排在最前面，“新到”移到顶部，并新增 Atari 分类。</li>
+<li>分类滚动和设置页更流畅，设置页上下移动时不再丢失焦点。</li>
+<li>用手机当手柄时，NDS 和 3DS 游戏多了右摇杆，网页可以切换全屏（iPhone 的浏览器不支持全屏）。</li>
+<li>存档更安全：重新开始前会保留原来的进度；存档读不出时会说明原因并保留旧档。</li>
+<li>PC Engine、Neo Geo Pocket、WonderSwan 和 32X 在 1.7 里保存的即时存档，旧版读不了；多台设备请一起升级。</li>
+</ul>
+<p><a href="https://apps.apple.com/app/id6806745032">在 App Store 下载 Apple TV 1.7 →</a></p>
+<h2 id="macos-1-7-0">macOS 1.7.0</h2>
+<ul>
+<li>新增 Nintendo DS 和 Nintendo 3DS，渲染分辨率最高 4 倍，默认 2 倍。暂停菜单里可选上屏、下屏或全部屏幕。</li>
+<li>支持 DSiWare；仍加密的游戏需要自己主机的 BIOS。</li>
+<li>PlayStation、世嘉土星、Mega CD、32X、PC Engine CD、FDS 磁碟机、Neo Geo、Neo Geo Pocket、Atari 5200 和 7800 已内置自己编写的 BIOS。已上传的完整官方 BIOS 仍会优先使用。</li>
+<li>画面旁的手柄和键盘提示可以关闭，在「设置 → 键盘按键」里可重新打开。</li>
+<li>首页把最近玩过的游戏排在最前面，并新增 Atari 分类。</li>
+<li>世嘉土星的画面改由显卡绘制；部分 PSP 游戏运行更快，并修复了几款游戏的画面错误。</li>
+<li>存档更安全：重新开始前会保留原来的进度；存档读不出时会说明原因并保留旧档。</li>
+<li>PC Engine、Neo Geo Pocket、WonderSwan 和 32X 在 1.7 里保存的即时存档，旧版读不了；多台设备请一起升级。</li>
+</ul>
+<p><a href="downloads/FCEmulator-macOS-1.7.0.dmg" download>下载 macOS 1.7.0 DMG（Apple 芯片） →</a></p>
 <h2 id="server-1-6-15">资料库服务器 1.6.15（群晖与 Docker）</h2>
 <ul>
 <li>修复：上传过 3DS 系统文件后，1.6 版 App 无法同步资料库，看不到服务器上的游戏。升级服务器后，在 App 里刷新资料库即可，不用重新添加。</li>
@@ -30,7 +67,7 @@
 <li>网页试玩：WonderSwan 大容量存档的后半部分不再覆盖前半部分，以前的存档可以继续用。</li>
 <li>更新 WonderSwan、Neo Geo Pocket、Nintendo DS 和 Nintendo 3DS 的网页试玩。</li>
 </ul>
-<p><a href="server.html">下载最新版资料库服务器 →</a></p>
+<p>旧版 1.6.15 · <a href="downloads/FCEmulatorLibrary-1.6.15.spk" download>群晖 SPK</a> · <a href="downloads/FCEmulatorLibrary-Docker-1.6.15.zip" download>Docker ZIP</a></p>
 <h2 id="server-1-6-14">资料库服务器 1.6.14（群晖与 Docker）</h2>
 <ul>
 <li>可以检查新版本：服务器默认每天查看一次官网，发现新版时在管理页提示，并给出更新内容和下载链接。不会自动下载或安装，可在设置中关闭。</li>

@@ -23,6 +23,43 @@
 <p class="eyebrow">RELEASE NOTES</p>
 <h1>What’s new.</h1>
 <p>Changes documented for the public downloads. System availability depends on the version on each platform.</p>
+<h2 id="server-1-7-0">Library server 1.7.0 for Synology and Docker</h2>
+<ul>
+<li>Browser play uses the built-in BIOS when you have not uploaded one.</li>
+<li>PlayChoice-10, Neo Geo, ST-V, Konami GX, Sony ZN, Namco System 2 / System 11, NMK16, Atari System 1 and Kaneko Super Nova games can be imported without a board BIOS. Games imported this way need version 1.7 of the app.</li>
+<li>The size limit for Nintendo DS saves is now 64 MiB.</li>
+<li>Upload DSiWare and try it in the browser. Earlier versions of the app do not show these games, but still sync normally.</li>
+<li>The management page opens faster after an update when your library is large.</li>
+<li>Fixed: when you upload a multi-disc game one disc at a time, the server now waits for the full set if it can tell how many discs there are. Otherwise, upload the discs one after another.</li>
+<li>Fixed: after updating to 1.6.15, 3DS browser play might not open if you had used it before. It recovers by itself after this update; you don’t need to clear your browser cache.</li>
+<li>Fixed: covers or browser play might not open right after a game was uploaded.</li>
+<li>Fixed: slightly wrong fog colours in some scenes when playing 3DS games in the browser.</li>
+</ul>
+<p><a href="server.html">Download the latest library server →</a></p>
+<h2 id="appletv-1-7">Apple TV 1.7</h2>
+<ul>
+<li>New: Nintendo DS and Nintendo 3DS, rendered at up to 4x resolution and 2x by default. Choose the top screen, the bottom screen or both from the pause menu.</li>
+<li>DSiWare is supported. Games that are still encrypted need the BIOS from your own console.</li>
+<li>PlayStation, Sega Saturn, Mega CD, 32X, PC Engine CD, Famicom Disk System, Neo Geo, Neo Geo Pocket, Atari 5200 and 7800 now have a built-in BIOS that we wrote. A complete official BIOS you have uploaded is still used first.</li>
+<li>Recently played games come first on the home screen, New has moved to the top, and there is a new Atari category.</li>
+<li>Categories and Settings scroll more smoothly, and focus no longer disappears as you move through Settings.</li>
+<li>When your phone is the controller, DS and 3DS games now have a right stick, and the page has a full-screen button (iPhone browsers do not support full screen).</li>
+<li>Safer saves: restarting a game keeps your earlier progress. If a save can’t be read, the app says why and keeps it.</li>
+<li>Earlier versions can’t read save states made in 1.7 for PC Engine, Neo Geo Pocket, WonderSwan and 32X. Please update all your devices.</li>
+</ul>
+<p><a href="https://apps.apple.com/app/id6806745032">Get Apple TV 1.7 on the App Store →</a></p>
+<h2 id="macos-1-7-0">macOS 1.7.0</h2>
+<ul>
+<li>New: Nintendo DS and Nintendo 3DS, rendered at up to 4x resolution and 2x by default. Choose the top screen, the bottom screen or both from the pause menu.</li>
+<li>DSiWare is supported. Games that are still encrypted need the BIOS from your own console.</li>
+<li>PlayStation, Sega Saturn, Mega CD, 32X, PC Engine CD, Famicom Disk System, Neo Geo, Neo Geo Pocket, Atari 5200 and 7800 now have a built-in BIOS that we wrote. A complete official BIOS you have uploaded is still used first.</li>
+<li>You can hide the controller and keyboard guides beside the game, and turn them back on in Settings → Keyboard.</li>
+<li>Recently played games come first on the home screen, and there is a new Atari category.</li>
+<li>Sega Saturn pictures are now drawn by the graphics chip. Some PSP games run faster, and picture errors in several games are fixed.</li>
+<li>Safer saves: restarting a game keeps your earlier progress. If a save can’t be read, the app says why and keeps it.</li>
+<li>Earlier versions can’t read save states made in 1.7 for PC Engine, Neo Geo Pocket, WonderSwan and 32X. Please update all your devices.</li>
+</ul>
+<p><a href="../downloads/FCEmulator-macOS-1.7.0.dmg" download>Download the macOS 1.7.0 DMG (Apple silicon) →</a></p>
 <h2 id="server-1-6-15">Library server 1.6.15 for Synology and Docker</h2>
 <ul>
 <li>Fixed: after 3DS system files were uploaded, version 1.6 of the apps could not sync the library, so none of the server’s games appeared. Update the server, then refresh the library in the app; you don’t need to add it again.</li>
@@ -30,7 +67,7 @@
 <li>Browser play: large WonderSwan saves no longer overwrite themselves. Existing saves still work.</li>
 <li>Updated browser play for WonderSwan, Neo Geo Pocket, Nintendo DS, and Nintendo 3DS.</li>
 </ul>
-<p><a href="server.html">Download the latest library server →</a></p>
+<p>Previous version 1.6.15 · <a href="../downloads/FCEmulatorLibrary-1.6.15.spk" download>Synology SPK</a> · <a href="../downloads/FCEmulatorLibrary-Docker-1.6.15.zip" download>Docker ZIP</a></p>
 <h2 id="server-1-6-14">Library server 1.6.14 for Synology and Docker</h2>
 <ul>
 <li>The server can now check for new versions. By default it looks at the website once a day; when there is one, the management page shows what changed and a download link. Nothing is downloaded or installed automatically, and you can turn the check off in Settings.</li>

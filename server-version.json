@@ -1,29 +1,39 @@
 {
   "schemaVersion": 1,
-  "version": "1.6.15",
-  "releasedAt": "2026-12-23",
+  "version": "1.7.0",
+  "releasedAt": "2026-12-30",
   "notes": {
     "zh-CN": [
-      "修复：上传过 3DS 系统文件后，1.6 版 App 无法同步资料库，看不到服务器上的游戏。升级服务器后，在 App 里刷新资料库即可，不用重新添加。",
-      "修复：上传过 PSP 字体后，Android 版 App 无法同步资料库。",
-      "网页试玩：WonderSwan 大容量存档的后半部分不再覆盖前半部分，以前的存档可以继续用。",
-      "更新 WonderSwan、Neo Geo Pocket、Nintendo DS 和 Nintendo 3DS 的网页试玩。"
+      "没有上传 BIOS 时，网页试玩改用内置 BIOS。",
+      "PlayChoice-10、Neo Geo、ST-V、Konami GX、Sony ZN、Namco System 2 / System 11、NMK16、Atari System 1 和 Kaneko Super Nova 游戏，没有主板 BIOS 也能导入；这样导入的游戏需要 1.7 版 App。",
+      "Nintendo DS 存档上限提高到 64 MiB。",
+      "可上传 DSiWare，并可在网页试玩；旧版 App 看不到这些游戏，但不影响同步。",
+      "大型资料库更新后，管理页面打开更快。",
+      "修复：多碟游戏一张张上传时，能认出总碟数的会等整套传完再合成一个游戏；认不出的，请连续上传。",
+      "修复：从旧版升级到 1.6.15 后，以前在浏览器里试玩过 3DS 的，3DS 试玩可能打不开。升级后会自动恢复，不用清除浏览器缓存。",
+      "修复：游戏刚上传后，封面或网页试玩可能打不开。",
+      "修复：网页试玩 3DS 时，部分场景雾的颜色有细微偏差。"
     ],
     "en": [
-      "Fixed: after 3DS system files were uploaded, version 1.6 of the apps could not sync the library, so none of the server’s games appeared. Update the server, then refresh the library in the app; you don’t need to add it again.",
-      "Fixed: after PSP fonts were uploaded, the Android app could not sync the library.",
-      "Browser play: large WonderSwan saves no longer overwrite themselves. Existing saves still work.",
-      "Updated browser play for WonderSwan, Neo Geo Pocket, Nintendo DS, and Nintendo 3DS."
+      "Browser play uses the built-in BIOS when you have not uploaded one.",
+      "PlayChoice-10, Neo Geo, ST-V, Konami GX, Sony ZN, Namco System 2 / System 11, NMK16, Atari System 1 and Kaneko Super Nova games can be imported without a board BIOS. Games imported this way need version 1.7 of the app.",
+      "The size limit for Nintendo DS saves is now 64 MiB.",
+      "Upload DSiWare and try it in the browser. Earlier versions of the app do not show these games, but still sync normally.",
+      "The management page opens faster after an update when your library is large.",
+      "Fixed: when you upload a multi-disc game one disc at a time, the server now waits for the full set if it can tell how many discs there are. Otherwise, upload the discs one after another.",
+      "Fixed: after updating to 1.6.15, 3DS browser play might not open if you had used it before. It recovers by itself after this update; you don’t need to clear your browser cache.",
+      "Fixed: covers or browser play might not open right after a game was uploaded.",
+      "Fixed: slightly wrong fog colours in some scenes when playing 3DS games in the browser."
     ]
   },
   "downloads": {
     "synology": {
-      "path": "downloads/FCEmulatorLibrary-1.6.15.spk",
-      "sha256": "8c9d745005e189284e551f1c2dab2bebbb94116eb6d647be391840e999b77857"
+      "path": "downloads/FCEmulatorLibrary-1.7.0.spk",
+      "sha256": "d5491fbc5c2baad126e157c81f6103c51b945246d1731ebb444739818d4e5611"
     },
     "docker": {
-      "path": "downloads/FCEmulatorLibrary-Docker-1.6.15.zip",
-      "sha256": "f025c721410f36721531e4210ca8468cf4a215f9edc0d03ac2f8abeb166701a2"
+      "path": "downloads/FCEmulatorLibrary-Docker-1.7.0.zip",
+      "sha256": "20f80b3279ca0ad3400175fdd3a017fb49294b4bf22a3165555a72ac51b4d910"
     }
   }
 }

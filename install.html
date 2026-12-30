@@ -63,10 +63,10 @@ docker compose ps</code></pre><p>首次构建需要联网获取基础镜像。�
             <p class="eyebrow">MAC APP · LOCAL OR SYNOLOGY</p><h2>03 Mac 应用：自己管理游戏，也能连接群晖</h2>
             <p><strong>只在 Mac 上玩，安装 Mac 应用就够了，无需群晖或 Docker。</strong>你可以直接管理自己的本地 ROM 资料库；已有群晖资料库时，也可以把 Mac 当作客户端连接它。下面先介绍本地用法，再介绍如何切换到群晖。</p>
             <ol class="instruction-steps">
-              <li><h3>安装 Mac 应用</h3><p>在 Mac 上打开 <a href="https://apps.apple.com/app/id6806745032?platform=mac">Mac App Store</a>，安装红白机街机模拟器 1.6.0。旧版 1.5.0 DMG 可在 <a href="index.html#download-macos">Mac 下载区</a> 获取。本地游玩无需 Docker 或 NAS。</p></li>
+              <li><h3>安装 Mac 应用</h3><p>在 Mac 上打开 <a href="https://apps.apple.com/app/id6806745032?platform=mac">Mac App Store</a>，安装红白机街机模拟器。最新的 1.7.0 目前以 DMG 提供（需要 Apple 芯片），可在 <a href="index.html#download-macos">Mac 下载区</a> 获取。本地游玩无需 Docker 或 NAS。</p></li>
               <li><h3>选择自己的 ROM 目录</h3><p>打开应用的「设置 → NAS / 远程资料库」，用服务器地址与本地目录之间的开关切到本地模式，再点击「选择目录…」。第一次使用可选一个新的空文件夹，例如自己创建的「Retro Console 游戏库」；应用会把空目录准备为可移植资料库。已有 ROM 文件夹也可以直接选择，文件按原位置读取；在访达里增删文件后，回到这里点击「刷新」。</p><p><strong>你选择的是公共 ROM 目录，不是 App 的私有索引位置。</strong>索引、缓存和游戏存档由 App 自己管理，无需另选路径。使用上述空目录建立的可移植资料库时，导入的游戏会整理并写入该目录；明确设置或补全封面时，封面也会按公共资料库格式写回。备份时请保留自己的 ROM 资料库；该目录并不等于 App 的全部设置与存档。</p></li>
               <li><h3>在「ROM 管理」中导入和整理</h3><p>切到本地模式后，在游戏页打开「ROM 管理」，选择「导入 → ROM 文件…」，选中自己合法拥有或获得授权的 ROM。ZIP / 7z 中只放一个卡带文件时，可由导入器识别；已经整理好的通用游戏包用「游戏包 (.zip / 目录)…」，含根 <code>library.json</code> 的完整资料库用「整个资料库目录…」。不要把普通多游戏 ZIP 当作一个游戏包。</p><p>导入后检查游戏列表和具体错误。可以搜索、收藏，点击「编辑」修改名称、分类和封面，或使用「补全缺失封面」搜索公开封面来源。游戏名称和你自己的文件名会保留；切换界面语言不会翻译或改写原始游戏资料。下方<a href="#rom-formats">ROM 类型说明</a>解释常见后缀和容器；其中格式表是服务器入口的清单，不能视作 Mac 对每款游戏的兼容保证。</p></li>
-              <li><h3>按游戏需要补 BIOS，再启动验证</h3><p>在「ROM 管理 → 导入」菜单选择对应的 BIOS 或固件入口，例如 FDS BIOS、PlayStation BIOS。只使用自己有权使用的文件，按<a href="#bios">BIOS 与固件说明</a>准备正确的机型和地区；普通 NES 卡带不需要 FDS BIOS。不要把 BIOS 当作游戏卡带，也不要仅靠改名让文件通过校验。</p><p>返回游戏页实际启动游戏。导入成功说明文件已加入资料库；能否正常进入游戏，还取决于 BIOS、卡带硬件以及当前内核的兼容性。</p></li>
+              <li><h3>按游戏需要补 BIOS，再启动验证</h3><p>大多数主机已内置 BIOS，可以跳过这一步。要使用官方 BIOS 时，在「ROM 管理 → 导入」菜单选择对应的 BIOS 或固件入口，例如 FDS BIOS、PlayStation BIOS。只使用自己有权使用的文件，按<a href="#bios">BIOS 与固件说明</a>准备正确的机型和地区。不要把 BIOS 当作游戏卡带，也不要仅靠改名让文件通过校验。</p><p>返回游戏页实际启动游戏。导入成功说明文件已加入资料库；能否正常进入游戏，还取决于 BIOS、卡带硬件以及当前内核的兼容性。</p></li>
             </ol>
             <figure class="installation-image"><a href="assets/install-macos-zh.png" target="_blank" rel="noopener"><img src="assets/install-macos-zh.png" alt="Mac 中文 ROM 管理界面：导入菜单、搜索与筛选、编辑和收藏按钮，以及项目自制示例游戏" loading="lazy" width="2640" height="1100" decoding="async"></a><figcaption>真实 macOS 1.3.4 中文界面，使用项目自制示例游戏和演示资料；图片裁去了底部空白，点击可放大。顶部 BIOS 状态可横向滚动，具体可用功能以所装版本为准。</figcaption></figure>
             <h3>已经有群晖？Mac 也可以直接连接</h3>
@@ -87,18 +87,20 @@ docker compose ps</code></pre><p>首次构建需要联网获取基础镜像。�
           </section>
           <section id="bios" class="installation-section">
             <p class="eyebrow">BIOS &amp; FIRMWARE</p><h2>05 补齐启动所需文件</h2>
-            <p>公开安装包不含 ROM 或主机 BIOS。打开管理网页「BIOS 与固件」，按对应卡片选择自己拥有的文件；页面会校验内容身份，错误文件会显示原因，不会覆盖原来已经验证的合法文件。</p>
+            <p>从 1.7 版起，下表多数主机都内置了本项目自己编写的 BIOS，不上传任何文件也能开始游戏。你有官方 BIOS 时仍建议上传，兼容性更好，上传后会优先使用。公开安装包不含 ROM 或官方 BIOS。打开管理网页「BIOS 与固件」，按对应卡片选择自己拥有的文件；页面会校验内容身份，错误文件会显示原因，不会覆盖原来已经验证的合法文件。</p>
             <div class="installation-table"><table><thead><tr><th>主机或游戏</th><th>需要准备什么</th></tr></thead><tbody>
-              <tr><td>Famicom 磁碟机 FDS</td><td><code>disksys.rom</code>；普通 NES 卡带不需要。</td></tr>
-              <tr><td>Neo Geo / IGS PGM</td><td>分别上传 <code>neogeo.zip</code> / <code>pgm.zip</code>。</td></tr>
-              <tr><td>PlayStation / Mega CD</td><td>与游戏地区匹配的 BIOS；按文件身份自动区分日、美、欧版。</td></tr>
-              <tr><td>PC Engine CD</td><td>有效的 System Card；Super CD-ROM² 游戏需要 3.0。</td></tr>
-              <tr><td>世嘉土星 Sega Saturn</td><td>与游戏地区匹配的土星 BIOS（日本或海外），由文件身份判定。</td></tr>
+              <tr><td>Famicom 磁碟机 FDS</td><td>可选 <code>disksys.rom</code>。未上传时使用内置 BIOS。</td></tr>
+              <tr><td>Neo Geo / IGS PGM</td><td>Neo Geo 可选 <code>neogeo.zip</code>，未上传时使用内置 BIOS。IGS PGM 必须上传 <code>pgm.zip</code>。</td></tr>
+              <tr><td>PlayStation / Mega CD</td><td>可选与游戏地区匹配的 BIOS，按文件身份自动区分日、美、欧版。未上传时使用内置 BIOS。</td></tr>
+              <tr><td>PC Engine CD</td><td>可选 System Card，Super CD-ROM² 游戏用 3.0 版。未上传时使用内置 BIOS。</td></tr>
+              <tr><td>世嘉土星 Sega Saturn</td><td>可选与游戏地区匹配的土星 BIOS（日本或海外），由文件身份判定。未上传时使用内置 BIOS。</td></tr>
               <tr><td>PSP</td><td>不需要 BIOS。系统字体（<code>flash0</code> 的 <code>.pgf</code>）可选，用到系统字体的游戏才需要。</td></tr>
-              <tr><td>Sega 32X</td><td>主 SH-2、副 SH-2、MD 侧三件 BIOS，按卡片提示逐件上传。</td></tr>
-              <tr><td>Neo Geo Pocket</td><td>对应单色 / 彩色机型的 BIOS，以及对应的首启 NVRAM。</td></tr>
-              <tr><td>Atari 5200 / 7800</td><td>5200 使用 <code>atari5200-bios.rom</code>；7800 当前客户端需要游戏制式对应的 NTSC / PAL BIOS，HSC 只用于声明 High Score Cartridge 的卡带。</td></tr>
+              <tr><td>Sega 32X</td><td>可选主 SH-2、副 SH-2、MD 侧三件 BIOS，三件齐全才会使用，否则使用内置 BIOS。</td></tr>
+              <tr><td>Neo Geo Pocket</td><td>可选单色 / 彩色机型的 BIOS 和同机型的首启 NVRAM，两件须配套。未配齐时使用内置 BIOS。</td></tr>
+              <tr><td>Atari 5200 / 7800</td><td>可选 5200 的 <code>atari5200-bios.rom</code>，以及 7800 对应制式的 NTSC / PAL BIOS。未上传时使用内置 BIOS。HSC 只用于声明 High Score Cartridge 的卡带。</td></tr>
               <tr><td>Game Boy Advance</td><td>外部 <code>gba_bios.bin</code> 可选，未上传时客户端使用内置实现。</td></tr>
+              <tr><td>Nintendo DS / DSiWare</td><td>大多数 NDS 游戏不需要。DSiWare 需要 DS 主机的 <code>bios7.bin</code>，不需要 DSi 的 BIOS 或系统存储。少数加密的 NDS 游戏需要 <code>bios7.bin</code>、<code>bios9.bin</code>、<code>firmware.bin</code> 三份文件，并在设置中打开“从固件启动”。</td></tr>
+              <tr><td>Nintendo 3DS</td><td>未加密的游戏不需要。加密的游戏需要在同一页上传自己的密钥文件。</td></tr>
               <tr><td>Super NES</td><td>IPL 与部分协处理器已有内置实现；只有相应卡带需要的外部固件才需上传，例如使用 ST011 / ST018 的卡带。不要把同尺寸的其他文件改名冒充固件。</td></tr>
             </tbody></table></div>
             <p>ROM 上传后若缺少依赖，页面会保留「ROM 已入库」的启动依赖提示，后续其他文件上传成功不会把它盖掉。点击「前往 BIOS 与固件」补齐文件，再重新上传该 ROM 确认；原有提示是上传当时的记录，可以手动关闭。CPS2 游戏还需匹配的 <code>.key</code>，可随自己的 ROM ZIP 提供。</p>
@@ -122,7 +124,7 @@ docker compose ps</code></pre><p>首次构建需要联网获取基础镜像。�
               <li><h3>测试并添加资料库</h3><p>先使用「测试连接」检查地址和认证，再使用「添加资料库」完成同步。已添加的来源可在「资料库来源」中测试或同步。完成后回到游戏页，检查游戏能否下载，再实际启动一局；个别内核的兼容性与 BIOS 是否齐全仍需以实际游戏表现为准。</p></li>
             </ol>
             <h3>在 iPhone 或 iPad 上直接导入游戏</h3>
-            <p>使用 1.6 版时，无需连接服务器。在游戏库点右上角的 <strong>ROM</strong>，从“文件”中选择游戏。游戏需要 BIOS 时，应用会列出缺少的文件。按提示选择对应的 BIOS，验证通过后点<strong>打开游戏</strong>。</p>
+            <p>无需连接服务器。在游戏库点右上角的 <strong>ROM</strong>，从“文件”中选择游戏。游戏需要 BIOS 时，应用会列出缺少的文件。按提示选择对应的 BIOS，验证通过后点<strong>打开游戏</strong>。</p>
             <p>如果选中了其他地区的有效 BIOS，应用会保留它供其他游戏使用，并继续提示当前游戏还缺什么。也可以点游戏库右上角的 <strong>BIOS</strong> 单独导入系统文件。</p>
             <h3>Apple TV 的 PSP 存档备份</h3>
             <p>tvOS 可能清理本地存档。在 Apple TV 1.6 的「设置 → NAS / 远程资料库 → 浏览器导入」打开配对页，在同一可信局域网的手机或电脑上扫描二维码，进入「PSP 存档备份与恢复」。逐个下载记忆棒存档或即时存档，每份加密备份最多 144 MiB。要恢复时，在同一入口选择 .fcpspbackup 文件。恢复需要原机及其钥匙串中的原密钥，无法换机，也不会覆盖已有同名存档。此操作不含游戏镜像或存档历史。</p>
@@ -137,32 +139,32 @@ docker compose ps</code></pre><p>首次构建需要联网获取基础镜像。�
               <tr><td>Famicom Disk System</td><td><code>.fds</code>、<code>.qd</code>；支持单文件 ZIP / 7z</td><td>归入 NES 系统，使用 FDS mapper 20 路径；需要 <code>disksys.rom</code>，与 NES 卡带不同。</td></tr>
               <tr><td>Super NES / Super Famicom</td><td><code>.sfc</code>、<code>.smc</code>；支持单文件 ZIP / 7z</td><td>检查卡带芯片；IPL 和部分协处理器内置，外部固件按游戏需要准备。</td></tr>
               <tr><td>Mega Drive / Genesis</td><td><code>.bin</code>、<code>.md</code>、<code>.gen</code>；支持单文件 ZIP / 7z</td><td>这些扩展名也可能用于 32X，系统会继续读头部确认。</td></tr>
-              <tr><td>Sega 32X</td><td><code>.32x</code>，以及内容被识别为 32X 的 <code>.bin</code> / <code>.md</code> / <code>.gen</code>；支持单文件 ZIP / 7z</td><td>需要主、副 SH-2 和 MD 侧三件适配器 BIOS。</td></tr>
+              <tr><td>Sega 32X</td><td><code>.32x</code>，以及内容被识别为 32X 的 <code>.bin</code> / <code>.md</code> / <code>.gen</code>；支持单文件 ZIP / 7z</td><td>内置 BIOS；也可改用主、副 SH-2 和 MD 侧三件官方 BIOS。</td></tr>
               <tr><td>Master System</td><td><code>.sms</code>；支持单文件 ZIP / 7z</td><td>按主机头部与卡带约束校验。</td></tr>
               <tr><td>Game Gear</td><td><code>.gg</code>；支持单文件 ZIP / 7z</td><td>系统由卡带内容继续校验。</td></tr>
               <tr><td>SG-1000</td><td><code>.sg</code>；支持单文件 ZIP / 7z</td><td>按 SG-1000 卡带约束校验。</td></tr>
               <tr><td>Game Boy / Game Boy Color</td><td><code>.gb</code>、<code>.gbc</code>；支持单文件 ZIP / 7z</td><td>由头部决定 GB / GBC，不能只看扩展名；不支持的卡带控制器会拒绝。</td></tr>
               <tr><td>Game Boy Advance</td><td><code>.gba</code>；支持单文件 ZIP / 7z</td><td>外部 BIOS 可选；未上传时客户端有内置实现。</td></tr>
               <tr><td>WonderSwan / WonderSwan Color</td><td><code>.ws</code>、<code>.wsc</code>；支持单文件 ZIP / 7z</td><td>同一系统入口，由卡带内容区分机型。</td></tr>
-              <tr><td>Neo Geo Pocket / Color</td><td><code>.ngp</code>、<code>.ngc</code>；支持单文件 ZIP / 7z</td><td>按机型准备 BIOS 与首启 NVRAM。</td></tr>
-              <tr><td>PC Engine / TurboGrafx-16 HuCard</td><td><code>.pce</code>；支持单文件 ZIP / 7z</td><td>这是卡带入口，与需要 System Card 的 CD 游戏分开；System Card 本身会识别为固件。</td></tr>
+              <tr><td>Neo Geo Pocket / Color</td><td><code>.ngp</code>、<code>.ngc</code>；支持单文件 ZIP / 7z</td><td>内置 BIOS；也可改用同机型的官方 BIOS 与首启 NVRAM。</td></tr>
+              <tr><td>PC Engine / TurboGrafx-16 HuCard</td><td><code>.pce</code>；支持单文件 ZIP / 7z</td><td>这是卡带入口，与 CD 游戏分开；System Card 本身会识别为固件。</td></tr>
               <tr><td>Nintendo 64</td><td><code>.z64</code>、<code>.v64</code>、<code>.n64</code>；支持单文件 ZIP / 7z</td><td>三种字节序统一保存为 <code>.z64</code>；按 CIC 与卡带头声明存档类型、地区和实时时钟，不需要 BIOS。</td></tr>
               <tr><td>Atari 2600</td><td><code>.a26</code>；支持单文件 ZIP / 7z</td><td>需要正确的制式、板卡与输入声明，页面按缺项提问；不能按标题猜 mapper。</td></tr>
-              <tr><td>Atari 5200</td><td><code>.a52</code>，包括受校验的 CART 头；支持单文件 ZIP / 7z</td><td>板型有歧义时需声明，可指定 2 / 4 端口机型；需要 5200 BIOS。</td></tr>
-              <tr><td>Atari 7800</td><td><code>.a78</code>，包括受校验的 A78 头；支持单文件 ZIP / 7z</td><td>无头映像须匹配已知卡带表，A78 头须有效；需要对应制式 BIOS，HSC 按卡带声明准备。</td></tr>
+              <tr><td>Atari 5200</td><td><code>.a52</code>，包括受校验的 CART 头；支持单文件 ZIP / 7z</td><td>板型有歧义时需声明，可指定 2 / 4 端口机型；内置 BIOS。</td></tr>
+              <tr><td>Atari 7800</td><td><code>.a78</code>，包括受校验的 A78 头；支持单文件 ZIP / 7z</td><td>无头映像须匹配已知卡带表，A78 头须有效；内置 BIOS，HSC 按卡带声明准备。</td></tr>
             </tbody></table></div>
             <p><strong>Atari 的 <code>.bin</code> 有额外限制：</strong>只有文件内容指纹匹配已知卡带表时，网页才会自动判定它属于哪台 Atari。未知 <code>.bin</code> 不能仅凭名字确定系统，且与 Mega Drive 的扩展名冲突；请使用可明确主机的正确卡带格式，按页面填写真实制式、板卡和控制器信息。选择一个猜测的板型不能让不支持的卡带变成可运行。</p>
             <h3>光盘游戏</h3>
             <div class="installation-table"><table><thead><tr><th>主机</th><th>可上传内容</th><th>需要注意</th></tr></thead><tbody>
-              <tr><td>PlayStation</td><td><code>.fcps1</code>；CD 镜像 <code>.chd</code>；ZIP / 7z 中的 CUE + BIN、CHD，或 CloneCD 的 CCD + 同名 IMG（及可选 SUB）</td><td>按光盘身份识别，需要对应地区 BIOS。</td></tr>
-              <tr><td>Mega CD / Sega CD</td><td><code>.fcmcd</code>；CD 镜像 <code>.chd</code>，或 ZIP / 7z 中的 CUE + BIN、CHD，或 CloneCD CCD + IMG（及可选 SUB）</td><td>经过光盘内容探测分流到 Mega CD，不是把任何 BIN 都当光盘；需要对应地区 BIOS。</td></tr>
+              <tr><td>PlayStation</td><td><code>.fcps1</code>；CD 镜像 <code>.chd</code>；ZIP / 7z 中的 CUE + BIN、CHD，或 CloneCD 的 CCD + 同名 IMG（及可选 SUB）</td><td>按光盘身份识别；内置 BIOS。</td></tr>
+              <tr><td>Mega CD / Sega CD</td><td><code>.fcmcd</code>；CD 镜像 <code>.chd</code>，或 ZIP / 7z 中的 CUE + BIN、CHD，或 CloneCD CCD + IMG（及可选 SUB）</td><td>经过光盘内容探测分流到 Mega CD，不是把任何 BIN 都当光盘；内置 BIOS。</td></tr>
               <tr><td>PC Engine CD</td><td><code>.fcpcecd</code>；CD 镜像 <code>.chd</code>，或 ZIP / 7z 中的 CUE + BIN、CHD，或 CloneCD CCD + IMG（及可选 SUB）</td><td>按光盘内容探测分流；需要有效 System Card，Super CD-ROM² 游戏需 3.0。</td></tr>
-              <tr><td>Sega Saturn</td><td><code>.fcsat</code>；CD 镜像 <code>.chd</code>，或 ZIP / 7z 中的 CUE + BIN、CHD，或 CloneCD CCD + IMG（及可选 SUB）</td><td>按光盘系统 ID 识别并取地区；需要对应地区（日本 / 海外）的土星 BIOS。需要 ROM 扩展卡带的少数游戏会拒收。</td></tr>
+              <tr><td>Sega Saturn</td><td><code>.fcsat</code>；CD 镜像 <code>.chd</code>，或 ZIP / 7z 中的 CUE + BIN、CHD，或 CloneCD CCD + IMG（及可选 SUB）</td><td>按光盘系统 ID 识别并取地区；内置 BIOS。需要 ROM 扩展卡带的少数游戏会拒收。</td></tr>
               <tr><td>PSP</td><td>UMD 镜像 <code>.iso</code>、<code>.cso</code>（CISO），直接上传，不要再打包</td><td>按镜像内的 <code>PSP_GAME/PARAM.SFO</code> 与 <code>EBOOT.BIN</code> 识别，不是把任何 ISO 都当 PSP；不需要 BIOS。ZSO、DAX 与 CHD 格式的 PSP 镜像不接受。系统字体可在「BIOS 与固件」页另行上传（可选）。</td></tr>
             </tbody></table></div>
             <p><code>.cue</code> 是轨道目录，不是游戏数据本身。请把它与所引用的全部 BIN 按原相对路径装进同一个 ZIP / 7z，<strong>不要只上传 CUE，也不要把裸 BIN 当作光盘上传</strong>。同一游戏的多张盘可在一个包内，每盘一份 CUE / CHD / CCD；不要混用这几种布局，也不要把不同游戏混成一个包。<code>.fcps1</code> / <code>.fcmcd</code> / <code>.fcpcecd</code> 是本项目的光盘包格式，不能靠修改扩展名生成。</p>
             <h3>街机、Neo Geo 与 PGM</h3>
-            <p>使用完整驱动集 <strong><code>.zip</code> / <code>.7z</code></strong>，保留原始驱动文件名和内部芯片文件，服务器会核对内容。这里是一个游戏含多块芯片的集合，不适用上面的「仅一个 ROM 成员」规则。Neo Geo 需另备 <code>neogeo.zip</code>，PGM 需 <code>pgm.zip</code>；CPS2 还需匹配的 <code>.key</code>。</p>
+            <p>使用完整驱动集 <strong><code>.zip</code> / <code>.7z</code></strong>，保留原始驱动文件名和内部芯片文件，服务器会核对内容。这里是一个游戏含多块芯片的集合，不适用上面的「仅一个 ROM 成员」规则。Neo Geo 已内置 BIOS，<code>neogeo.zip</code> 可选；从 1.7 版起，ST-V、PlayChoice-10、Konami GX、Sony ZN、Namco System 2 / System 11、NMK16、Atari System 1 和 Kaneko Super Nova 的主板程序也已内置，游戏包里缺这部分文件时会自动使用，包内有官方文件时仍优先使用；PGM 需 <code>pgm.zip</code>；CPS2 还需匹配的 <code>.key</code>。</p>
             <p>拆分子集可能缺少母集芯片或设备 ROM；缺这些文件时不能运行。部分 ZIP 子集可从已经入库的匹配母集补全；若报缺母集，请先上传正确完整母集，不能靠改名或只上传子集解决。并非任何 MAME 驱动或任意来源 ROM 集都受当前内核支持。</p>
             <p><strong>CPS3 使用独立「CPS3 街机」区域：</strong>上传 MAME 游戏集 ZIP（含卡带 BIOS）和对应 CloneCD 光盘 <code>.img</code>，服务端再安装为游戏。这个裸 IMG 入口专用于 CPS3，不是 PlayStation 的通用裸 IMG 入口。已有本项目 <code>.fcc3</code> 安装游戏包可由服务器导入，但必须先配置资料库目录；改名的文件不算有效安装包。</p>
             <p>没有在本表列出的类型，请勿仅凭客户端菜单或扩展名猜测服务器能上传。</p>
